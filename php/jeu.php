@@ -27,7 +27,7 @@
 ?>
 <?php 
 // Récupération des données liées au joueur 
-$query = "SELECT * FROM joueur WHERE joueur.identifiant=?"; 
+$query = "SELECT * FROM joueur WHERE identifiant=?"; 
 $query_params = array($_SESSION['identifiant']); 
 try { 
 	$req = $db->prepare($query); 
@@ -44,7 +44,7 @@ $nom_hero=$joueur['nom_hero'];
 ?>
 <?php
 //Récupération des données liées à la question en cours selon de sexe du joueur
-$query = "SELECT * FROM enonce WHERE enonce.Num= ?";
+$query = "SELECT * FROM enonce WHERE Num= ?";
 $query_params = array($question);
 try { 
 	$req = $db->prepare($query); 
@@ -70,7 +70,7 @@ $req-> closeCursor();
 <?php
 //Récupération des données des textes communs ou liés au sexe du joueur
 if ($num_avant >0) {
-	$query = "SELECT * FROM commun WHERE commun.Num= ?";
+	$query = "SELECT * FROM commun WHERE Num= ?";
 	$query_params = array($num_avant);
 	try { 
 		$req = $db->prepare($query); 
@@ -85,7 +85,7 @@ if ($num_avant >0) {
 	$req-> closeCursor();
 }
 if ($num_apres>0) {
-	$query = "SELECT * FROM commun WHERE commun.Num= ?";
+	$query = "SELECT * FROM commun WHERE Num= ?";
 	$query_params = array($num_apres);
 	try { 
 		$req = $db->prepare($query); 
@@ -103,7 +103,7 @@ if ($num_apres>0) {
 <?php
 //Récupération des données du carnet de bord
 if ($num_cdb >0) {
-	$query = "SELECT * FROM cdb WHERE cdb.Num= ?";
+	$query = "SELECT * FROM cdb WHERE Num= ?";
 	$query_params = array($num_cdb);
 	try { 
 		$req = $db->prepare($query); 
@@ -118,7 +118,7 @@ if ($num_cdb >0) {
 ?>
 <?php 
 //Récupération des images
-$query = "SELECT * FROM images WHERE images.question=?"; 
+$query = "SELECT * FROM images WHERE question=?"; 
 $query_params = array($question); 
 try { 
 	$req = $db->prepare($query); 

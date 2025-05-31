@@ -25,7 +25,7 @@
 <body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
 <?php $_SESSION['page']='Histoire';?>
 <?php // Récupération des données liées au joueur 
-$query = "SELECT * FROM joueur WHERE joueur.identifiant=?"; 
+$query = "SELECT * FROM joueur WHERE identifiant=?"; 
 $query_params = array($_SESSION['identifiant']); 
 try { 
 	$req = $db->prepare($query); 
