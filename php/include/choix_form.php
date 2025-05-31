@@ -8,7 +8,7 @@ $query = "SELECT x.redir redir,
 			x.texte choixtexte,
 			n.hf comhf,
 			n.texte comtexte
-			FROM choix x JOIN commun n ON x.apres=n.numero WHERE x.quest= ?";
+			FROM choix x LEFT JOIN commun n ON x.apres=n.numero WHERE x.quest= ?";
 $query_params = array($question);
 try { 
 	$req = $db->prepare($query); 
