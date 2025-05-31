@@ -8,7 +8,7 @@ $query = "SELECT x.Redir Redir,
 			x.Texte choixTexte,
 			n.HF comHF,
 			n.Texte comTexte
-			FROM choix x LEFT JOIN commun n ON x.Apres=n.Num WHERE x.Quest= ?";
+			FROM choix x LEFT JOIN commun n ON x.Apres=n.numero WHERE x.Quest= ?";
 $query_params = array($question);
 try { 
 	$req = $db->prepare($query); 
@@ -40,7 +40,7 @@ catch(PDOException $ex){ die("Failed to run query choix_form: " . $ex->getMessag
 					<h3><i class="fa fa-book fa-lg"></i> Carnet de bord</h3>
 					<?php $query2 = "SELECT b.Texte texte, 
 						c.Texte texteAvant 
-						FROM cdb b INNER JOIN commun c ON b.Avant=c.Num WHERE b.Num= ?";
+						FROM cdb b INNER JOIN commun c ON b.Avant=c.numero WHERE b.numero= ?";
 					$query2_params=array($choix['CdB']);
 					try { 
 						$req2 = $db->prepare($query2); 
