@@ -1,14 +1,14 @@
 <?php
 //Récupération des données relatives aux choix proposés
 
-$query = "SELECT x.redir Redir,
+$query = "SELECT x.redir redir,
 			x.id id,
-			x.cdb CdB,
-			x.hf choixHF,
-			x.texte choixTexte,
-			n.hf comHF,
-			n.texte comTexte
-			FROM choix x LEFT JOIN commun n ON x.apres=n.numero WHERE x.quest= ?";
+			x.cdb cdb,
+			x.hf choixhf,
+			x.texte choixtexte,
+			n.hf comhf,
+			n.texte comtexte
+			FROM choix x JOIN commun n ON x.apres=n.numero WHERE x.quest= ?";
 $query_params = array($question);
 try { 
 	$req = $db->prepare($query); 
@@ -19,28 +19,28 @@ catch(PDOException $ex){ die("Failed to run query choix_form: " . $ex->getMessag
 ?>
 <section class="row">
 <?php	while($choix = $req->fetch()) {
-	if (!$choix['choixHF'] or $choix['choixHF']==$HF) {?>
+	if (!$choix['choixhf'] or $choix['choixhf']==$HF) {?>
 	<div class="col-md-12">
 		<article class="choix jumbotron text-justify ">
 			
-			<?php echo '<p>'.$choix['Redir'].'</p>'.$choix['choixTexte'];
-			echo (!$choix['comHF'] or $choix['comHF']==$HF)? $choix['comTexte']:'';?>
+			<?php echo '<p>'.$choix['redir'].'</p>'.$choix['choixtexte'];
+			echo (!$choix['comhf'] or $choix['comhf']==$HF)? $choix['comtexte']:'';?>
 			
 			<!-- insertion d'images s'il y en a -->
 			<?php if (isset($image)) {
 				foreach ($image as $img)
 				{
-				echo ($img['choix']==$choix['Redir'])? '<div class="img-choix"><figure><img class="img-rounded img-responsive " src="'.$img['fichier'].'"><figcaption>'.$img['legende'].'</figcaption></figure></div>':'';
+				echo ($img['choix']==$choix['redir'])? '<div class="img-choix"><figure><img class="img-rounded img-responsive " src="'.$img['fichier'].'"><figcaption>'.$img['legende'].'</figcaption></figure></div>':'';
 			}}
 				?>
 			<!-- fin insertion image -->
 			<?php //gestion du carnet de bord pour quelques redirections
-			if ($choix['CdB']>0) { ?>
+			if ($choix['cdb']>0) { ?>
 				<div class="cdb jumbotron">
 					<h3><i class="fa fa-book fa-lg"></i> Carnet de bord</h3>
 					<?php $query2 = "SELECT b.texte texte, c.texte texteAvant 
 						FROM cdb b INNER JOIN commun c ON b.avant=c.numero WHERE b.numero= ?";
-					$query2_params=array($choix['CdB']);
+					$query2_params=array($choix['cdb']);
 					try { 
 						$req2 = $db->prepare($query2); 
 						$req2->execute($query2_params); 
