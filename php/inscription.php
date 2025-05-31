@@ -13,7 +13,7 @@ $_SESSION['errChamp']=((!$nom)or(!$prenom)or(!$id)or(!$pass_new)or(!$_POST['cont
 $_SESSION['errControle']=($controle!==$_SESSION['controle'])?'Vérifiez votre calcul.':'';
 			
 // On vérifie si l'identifiant est déjà utilisé
-$query = "SELECT 1 FROM joueur WHERE identifiant=?"; 
+$query = "SELECT 1 FROM joueur WHERE joueur.identifiant=?"; 
 $query_params = array($id); 
 try { 
 	$req = $db->prepare($query); 

@@ -5,7 +5,7 @@ include('admin/config.php');
 $id_choix=$_GET['id'];
 $id=$_SESSION['identifiant'];
 //On récupère les données de la table joueur
-$query = 'SELECT * FROM joueur WHERE identifiant= ?'; 
+$query = 'SELECT * FROM joueur WHERE joueur.identifiant= ?'; 
 $query_params = array($id); 
 try { 
 	$req = $db->prepare($query); 
@@ -16,7 +16,7 @@ $joueur= $req-> fetch();
 $req->closeCursor();
 
 //On récupère les données de la table decisions
-$query = 'SELECT * FROM decisions WHERE id_choix= ?'; 
+$query = 'SELECT * FROM decisions WHERE decisions.id_choix= ?'; 
 $query_params = array($id_choix); 
 try { 
 	$req = $db->prepare($query); 
@@ -156,7 +156,7 @@ $query = "UPDATE joueur
 		decision43= :decision43,
 		decision44= :decision44,
 		decision45= :decision45
-	WHERE identifiant= :identifiant"; 
+	WHERE joueur.identifiant= :identifiant"; 
 $query_params = array(
 			'question' => $joueur['question'],
 			'nom_hero' => $joueur['nom_hero'],

@@ -8,7 +8,7 @@ $pass=htmlspecialchars(trim($_POST['password']));
 $_SESSION['errChamp']=((!$id)or(!$pass))?'Veuillez remplir tous les champs.':'';  
 
 // On vérifie si l'identifiant existe
-$query = "SELECT * FROM joueur WHERE identifiant=?"; 
+$query = "SELECT * FROM joueur WHERE joueur.identifiant=?"; 
 $query_params = array($id); 
 try { 
 	$req = $db->prepare($query); 
