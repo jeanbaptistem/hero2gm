@@ -1,0 +1,239 @@
+<?php include('admin/config.php');?>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Le site dont vous êtes le héro</title>
+
+    <meta name="description" content="Vivre la Seconde Guerre Mondiale à travers le destin d'adolescents">
+    <meta name="author" content="Gh Mesnil">
+	<meta name="author" content="Seb Le Bras">
+	<!-- CSS -->
+	<link href="css/bootstrap.min.css" rel="stylesheet">
+	<link href="css/page_accueil.css" rel="stylesheet">
+	<!-- Fonts particulières -->
+    <link href="font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="http://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="http://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+	
+</head>
+
+<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
+<?php $_SESSION['page']='Jeu'; 
+?>
+<?php 
+// Récupération des données liées au joueur 
+$query = "SELECT * FROM joueur WHERE identifiant=?"; 
+$query_params = array($_SESSION['identifiant']); 
+try { 
+	$req = $db->prepare($query); 
+    $req->execute($query_params); 
+} 
+catch(PDOException $ex){ die("Failed to run query joueur_jeu: " . $ex->getMessage()); } 
+$joueur = $req->fetch();
+$req-> closeCursor();
+
+$HF=$joueur['HF'];
+$question=$joueur['question'];
+$nom_hero=$joueur['nom_hero'];
+
+?>
+<?php
+//Récupération des données liées à la question en cours selon de sexe du joueur
+$query = "SELECT * FROM enonce WHERE Num= ?";
+$query_params = array($question);
+try { 
+	$req = $db->prepare($query); 
+    $req->execute($query_params); 
+} 
+catch(PDOException $ex){ die("Failed to run query enonce_jeu: " . $ex->getMessage()); } 
+while ($enonce = $req->fetch()) {
+	if ((!$enonce['HF']) or ($enonce['HF']==$HF)) { 
+	//le résultat n'est pas sexué ou correspond au sexe du joueur
+		$texte_avant=$enonce['Texte_avant'];		//texte qui s'affiche avant les directives du CdB
+		$texte_apres=$enonce['Texte_apres'];		//texte qui s'affiche après les directives du CdB
+		$chap=$enonce['Chap'];						//numéro du chapître en cours
+		$num_avant=$enonce['Avant'];				//numéro d'un texte commun qui s'affiche avant les directives du CdB
+		$num_apres=$enonce['Apres'];				//numéro d'un texte commun qui s'ffiche après les directives du CdB
+		$num_cdb=$enonce['CdB'];						//numéro des directives du carnet de bord (CdB)
+		if ($question==88) {							//question spéciale où on a besoin de personnaliser le texte selon le joueur
+			$texte_apres=$texte_apres.$nom_hero.$enonce['Sup_88'].$nom_hero.$enonce['Fin_88'] ;
+		}
+	}
+}
+$req-> closeCursor();
+?>
+<?php
+//Récupération des données des textes communs ou liés au sexe du joueur
+if ($num_avant >0) {
+	$query = "SELECT * FROM commun WHERE Num= ?";
+	$query_params = array($num_avant);
+	try { 
+		$req = $db->prepare($query); 
+		$req->execute($query_params); 
+	} 
+	catch(PDOException $ex){ die("Failed to run query commun_jeu1: " . $ex->getMessage()); } 
+	while ($avant = $req->fetch()) {
+		if ((!$avant['HF']) or ($avant['HF']==$HF)) {
+			$commun_avant=$avant['Texte'];			//texte commun qui s'affiche avant les directives du CdB
+		}
+	}
+	$req-> closeCursor();
+}
+if ($num_apres>0) {
+	$query = "SELECT * FROM commun WHERE Num= ?";
+	$query_params = array($num_apres);
+	try { 
+		$req = $db->prepare($query); 
+		$req->execute($query_params); 
+	} 
+	catch(PDOException $ex){ die("Failed to run query commun_jeu2: " . $ex->getMessage()); } 
+	while ($apres = $req->fetch()) {
+		if ((!$apres['HF']) or ($apres['HF']==$HF)) {
+			$commun_apres=$apres['Texte'];			//texte commun qui s'affiche après les directives du CdB
+		}
+	}
+	$req-> closeCursor();
+}
+?>
+<?php
+//Récupération des données du carnet de bord
+if ($num_cdb >0) {
+	$query = "SELECT * FROM cdb WHERE Num= ?";
+	$query_params = array($num_cdb);
+	try { 
+		$req = $db->prepare($query); 
+		$req->execute($query_params); 
+	} 
+	catch(PDOException $ex){ die("Failed to run query cdb_jeu: " . $ex->getMessage()); } 
+	$cdb = $req->fetch();
+	$cdb_texte=$cdb['Texte'];		//Texte du Carnet de Bord
+	$cdb_doc=$cdb['Doc'];			//Numéro du document de référence pour effectuer le travail demandé
+	$req-> closeCursor();
+	}
+?>
+<?php 
+//Récupération des images
+$query = "SELECT * FROM images WHERE question=?"; 
+$query_params = array($question); 
+try { 
+	$req = $db->prepare($query); 
+    $req->execute($query_params); 
+} 
+catch(PDOException $ex){ die("Failed to run query joueur_jeu: " . $ex->getMessage()); } 
+$i=0;
+while( $row = $req->fetch())
+{
+	$image[$i]['fichier']="img/illustrations/".$row['fichier'];
+	$image[$i]['choix']=$row['choix'];
+	$image[$i]['legende']=$row['legende'];
+	$i++;
+}
+$req-> closeCursor();
+?>
+
+<!-- Barre de navigation -->
+<?php include("include/navigation.php"); ?>
+
+<!-- En-tête de page-->
+<?php include("include/header.php") ; ?>
+
+<!-- Corps de la page -->
+<div class="container ">
+	<div class="row">
+		<!-- choix du format d'affichage en fonction de l'avancée du jeu -->
+		<?php if ($question >18){ echo '<div class="col-md-9">';}
+		else{ echo '<div class="col-md-10 col-md-offset-1">';} ?>
+		<!--fin du choix d'affichage -->
+			<section class="row">
+				<div class="col-md-12">
+					
+					<!-- énoncé principal de la page AVANT-->
+					<p><?php echo $question ;?></p>
+					<?php if (isset($texte_avant) or isset($commun_avant))
+					{ ?>
+					<article class="enonce text-justify">
+						<?php echo isset($commun_avant)? $commun_avant :'';
+						echo isset($texte_avant)? $texte_avant :''; ?>
+					</article>
+					<?php } ?>
+					<!-- insertion d'une image s'il n'y en a qu'une
+					s'il y en a deux, elles seront insérées plus bas dans la page-->
+					<?php if (isset($image)) {
+						if ((count($image)==1) and !($image[0]['choix'])){
+							$img=$image[0];
+							echo '<figure class="image"><img class="img-rounded img-responsive " src="'.$img['fichier'].'"><figcaption>'.$img['legende'].'</figcaption></figure>';
+					}}?>
+					<!-- fin insertion image -->
+					<!-- insertion du portrait du personnage pour certaines questions -->
+					<?php if (($question > 12) and ($question < 19)) {
+						echo '<img class="img-rounded img-responsive portrait" src="img/portraits/'.$joueur['portrait'].'">';
+					}?>
+					<!-- instructions du carnet de bord -->
+					<?php if (isset($cdb_texte)) {
+						echo '<article class="cdb text-justify jumbotron">';
+						echo '<h3><i class="fa fa-book fa-lg"></i> Carnet de bord</h3>';
+						echo $cdb_texte;
+						echo '</article>';
+					}
+					?>
+					
+				</div>
+			</section>
+			<!-- insertion d'une image s'il n'y en a plusieurs -->
+			<?php if (isset($image)) {
+				if ((count($image)>1)){
+					foreach ($image as $img) {
+						echo (!$img['choix'])? '<figure class="image"><img class="img-rounded img-responsive " src="'.$img['fichier'].'"><figcaption>'.$img['legende'].'</figcaption></figure>':'';
+					}
+			}}?>
+			
+			<?php if (isset($texte_apres) or isset($commun_apres)) { ?>
+			<!-- énoncé principal de la page APRES et mise à jour de la variable session decision-->
+			<section class="row">
+				<div class="col-sm-10 col-md-offset-1">
+					<article class="enonce text-justify ">
+					<?php 
+						echo (isset($commun_apres))?$commun_apres:'';
+						echo (isset($texte_apres))?$texte_apres:'';
+					?>
+					</article>
+				</div>
+			</section>
+			<?php } ?>
+			<!-- Choix de vie -->
+			<?php include('include/choix_form.php'); ?>	
+		</div>
+		
+		<!-- Partie à droite-->
+		<aside class="col-md-3">
+			<?php include("include/aside.php"); ?>
+		</aside>
+		<!-- fin Partie à droite-->
+	</div>
+</div>
+<!-- Fin Corps de la page-->
+
+<!-- Pied de page-->
+<?php include("include/footer.php"); ?>
+
+<!--fin pied de page-->
+
+<!-- jQuery -->
+<script src="js/jquery.js"></script>
+
+<!-- Bootstrap Core JavaScript -->
+<script src="js/bootstrap.min.js"></script>
+
+<!-- Plugin JavaScript -->
+<script src="js/jquery.easing.min.js"></script>
+
+<!-- Custom Theme JavaScript -->
+<script src="js/grayscale.js"></script>
+
+</body>
+</html>
