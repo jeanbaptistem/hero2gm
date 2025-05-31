@@ -37,7 +37,7 @@ catch(PDOException $ex){ die("Failed to run query joueur_jeu: " . $ex->getMessag
 $joueur = $req->fetch();
 $req-> closeCursor();
 
-$HF=$joueur['HF'];
+$HF=$joueur['hf'];
 $question=$joueur['question'];
 $nom_hero=$joueur['nom_hero'];
 
@@ -52,16 +52,16 @@ try {
 } 
 catch(PDOException $ex){ die("Failed to run query enonce_jeu: " . $ex->getMessage()); } 
 while ($enonce = $req->fetch()) {
-	if ((!$enonce['HF']) or ($enonce['HF']==$HF)) { 
+	if ((!$enonce['hf']) or ($enonce['hf']==$HF)) { 
 	//le résultat n'est pas sexué ou correspond au sexe du joueur
-		$texte_avant=$enonce['Texte_avant'];		//texte qui s'affiche avant les directives du CdB
-		$texte_apres=$enonce['Texte_apres'];		//texte qui s'affiche après les directives du CdB
-		$chap=$enonce['Chap'];						//numéro du chapître en cours
-		$num_avant=$enonce['Avant'];				//numéro d'un texte commun qui s'affiche avant les directives du CdB
-		$num_apres=$enonce['Apres'];				//numéro d'un texte commun qui s'ffiche après les directives du CdB
-		$num_cdb=$enonce['CdB'];						//numéro des directives du carnet de bord (CdB)
+		$texte_avant=$enonce['texte_avant'];		//texte qui s'affiche avant les directives du CdB
+		$texte_apres=$enonce['texte_apres'];		//texte qui s'affiche après les directives du CdB
+		$chap=$enonce['chap'];						//numéro du chapître en cours
+		$num_avant=$enonce['avant'];				//numéro d'un texte commun qui s'affiche avant les directives du CdB
+		$num_apres=$enonce['apres'];				//numéro d'un texte commun qui s'ffiche après les directives du CdB
+		$num_cdb=$enonce['cdb'];						//numéro des directives du carnet de bord (CdB)
 		if ($question==88) {							//question spéciale où on a besoin de personnaliser le texte selon le joueur
-			$texte_apres=$texte_apres.$nom_hero.$enonce['Sup_88'].$nom_hero.$enonce['Fin_88'] ;
+			$texte_apres=$texte_apres.$nom_hero.$enonce['sup_88'].$nom_hero.$enonce['fin_88'] ;
 		}
 	}
 }
@@ -78,8 +78,8 @@ if ($num_avant >0) {
 	} 
 	catch(PDOException $ex){ die("Failed to run query commun_jeu1: " . $ex->getMessage()); } 
 	while ($avant = $req->fetch()) {
-		if ((!$avant['HF']) or ($avant['HF']==$HF)) {
-			$commun_avant=$avant['Texte'];			//texte commun qui s'affiche avant les directives du CdB
+		if ((!$avant['hf']) or ($avant['hf']==$HF)) {
+			$commun_avant=$avant['texte'];			//texte commun qui s'affiche avant les directives du CdB
 		}
 	}
 	$req-> closeCursor();
@@ -93,8 +93,8 @@ if ($num_apres>0) {
 	} 
 	catch(PDOException $ex){ die("Failed to run query commun_jeu2: " . $ex->getMessage()); } 
 	while ($apres = $req->fetch()) {
-		if ((!$apres['HF']) or ($apres['HF']==$HF)) {
-			$commun_apres=$apres['Texte'];			//texte commun qui s'affiche après les directives du CdB
+		if ((!$apres['hf']) or ($apres['hf']==$HF)) {
+			$commun_apres=$apres['texte'];			//texte commun qui s'affiche après les directives du CdB
 		}
 	}
 	$req-> closeCursor();
@@ -111,8 +111,8 @@ if ($num_cdb >0) {
 	} 
 	catch(PDOException $ex){ die("Failed to run query cdb_jeu: " . $ex->getMessage()); } 
 	$cdb = $req->fetch();
-	$cdb_texte=$cdb['Texte'];		//Texte du Carnet de Bord
-	$cdb_doc=$cdb['Doc'];			//Numéro du document de référence pour effectuer le travail demandé
+	$cdb_texte=$cdb['texte'];		//Texte du Carnet de Bord
+	$cdb_doc=$cdb['doc'];			//Numéro du document de référence pour effectuer le travail demandé
 	$req-> closeCursor();
 	}
 ?>

@@ -1,14 +1,14 @@
 <?php
 //Récupération des données relatives aux choix proposés
 
-$query = "SELECT x.Redir Redir,
+$query = "SELECT x.redir Redir,
 			x.id id,
-			x.CdB CdB,
-			x.HF choixHF,
-			x.Texte choixTexte,
-			n.HF comHF,
-			n.Texte comTexte
-			FROM choix x LEFT JOIN commun n ON x.Apres=n.numero WHERE x.Quest= ?";
+			x.cdb CdB,
+			x.hf choixHF,
+			x.texte choixTexte,
+			n.hf comHF,
+			n.texte comTexte
+			FROM choix x LEFT JOIN commun n ON x.apres=n.numero WHERE x.quest= ?";
 $query_params = array($question);
 try { 
 	$req = $db->prepare($query); 
@@ -38,9 +38,8 @@ catch(PDOException $ex){ die("Failed to run query choix_form: " . $ex->getMessag
 			if ($choix['CdB']>0) { ?>
 				<div class="cdb jumbotron">
 					<h3><i class="fa fa-book fa-lg"></i> Carnet de bord</h3>
-					<?php $query2 = "SELECT b.Texte texte, 
-						c.Texte texteAvant 
-						FROM cdb b INNER JOIN commun c ON b.Avant=c.numero WHERE b.numero= ?";
+					<?php $query2 = "SELECT b.texte texte, c.texte texteAvant 
+						FROM cdb b INNER JOIN commun c ON b.avant=c.numero WHERE b.numero= ?";
 					$query2_params=array($choix['CdB']);
 					try { 
 						$req2 = $db->prepare($query2); 

@@ -24,9 +24,9 @@ try {
 } 
 catch(PDOException $ex){ die("Failed to run query decisions_choix: " . $ex->getMessage()); }
 while ($decisions= $req-> fetch()) {
-	if (!($decisions['HF']) or ($decisions['HF']==$joueur['HF'])){
-		$oldQ=$decisions['Quest'];
-		$newQ=$decisions['Redir'];
+	if (!($decisions['hf']) or ($decisions['hf']==$joueur['hf'])){
+		$oldQ=$decisions['quest'];
+		$newQ=$decisions['redir'];
 		$decision1=$decisions['decision1'];
 		$decision2=$decisions['decision2'];
 		if ($oldQ==88){
@@ -40,9 +40,9 @@ $req->closeCursor();
 $joueur['question']=$newQ;
 
 // choix du sexe du héro
-//$joueur['HF']
+//$joueur['hf']
 if ($oldQ == 1) {
-	$joueur['HF']=($newQ == 2)?"H":"F";
+	$joueur['hf']=($newQ == 2)?"H":"F";
 }
 // choix de la profession du héro en 39
 //$joueur['prof_hero']
@@ -73,28 +73,28 @@ elseif ($oldQ <= 12) {
 	$joueur['preoccupation']=$decision1.$decision2;
 	switch ($newQ){
 		case 13:
-			$joueur['nom_hero']=($joueur['HF']=="H")?"Henri Paul":"Madeleine Robinson"; 
-			$joueur['portrait']=($joueur['HF']=="H")?"Henri_Paul.jpg":"Madeleine_Robinson.jpg";
+			$joueur['nom_hero']=($joueur['hf']=="H")?"Henri Paul":"Madeleine Robinson"; 
+			$joueur['portrait']=($joueur['hf']=="H")?"Henri_Paul.jpg":"Madeleine_Robinson.jpg";
 			break;
 		case 14: 
-			$joueur['nom_hero']=($joueur['HF']=="H")?"Lucien Dudès":"Jeannine Piochon"; 
-			$joueur['portrait']=($joueur['HF']=="H")?"Lucien_Dudes.jpg":"Jeannine_Piochon.png"; 
+			$joueur['nom_hero']=($joueur['hf']=="H")?"Lucien Dudès":"Jeannine Piochon"; 
+			$joueur['portrait']=($joueur['hf']=="H")?"Lucien_Dudes.jpg":"Jeannine_Piochon.png"; 
 			break;
 		case 15: 
-			$joueur['nom_hero']=($joueur['HF']=="H")?"Pierre Caron":"Mireille Perrier";
-			$joueur['portrait']=($joueur['HF']=="H")?"Pierre_Caron.jpg":"Mireille_Perrier.jpg"; 
+			$joueur['nom_hero']=($joueur['hf']=="H")?"Pierre Caron":"Mireille Perrier";
+			$joueur['portrait']=($joueur['hf']=="H")?"Pierre_Caron.jpg":"Mireille_Perrier.jpg"; 
 			break;
 		case 16: 
-			$joueur['nom_hero']=($joueur['HF']=="H")?"Maurice Rajfus":"Hélène Hascouët"; 
-			$joueur['portrait']=($joueur['HF']=="H")?"Maurice_Rajfus.jpg":"Helene_Hascouet.jpg"; 
+			$joueur['nom_hero']=($joueur['hf']=="H")?"Maurice Rajfus":"Hélène Hascouët"; 
+			$joueur['portrait']=($joueur['hf']=="H")?"Maurice_Rajfus.jpg":"Helene_Hascouet.jpg"; 
 			break;
 		case 17: 
-			$joueur['nom_hero']=($joueur['HF']=="H")?"Lucien Lacombe":"Louise Renault";
-			$joueur['portrait']=($joueur['HF']=="H")?"Lucien_Lacombe.jpg":"Louise_Renault.jpg";
+			$joueur['nom_hero']=($joueur['hf']=="H")?"Lucien Lacombe":"Louise Renault";
+			$joueur['portrait']=($joueur['hf']=="H")?"Lucien_Lacombe.jpg":"Louise_Renault.jpg";
 			break;
 		case 18: 
-			$joueur['nom_hero']=($joueur['HF']=="H")?"Yves Descend":"Marthe Bélier";
-			$joueur['portrait']=($joueur['HF']=="H")?"Yves_Descend.jpg":"Marthe_Belier.jpg"; 
+			$joueur['nom_hero']=($joueur['hf']=="H")?"Yves Descend":"Marthe Bélier";
+			$joueur['portrait']=($joueur['hf']=="H")?"Yves_Descend.jpg":"Marthe_Belier.jpg"; 
 			break;
 	}
 	$joueur['date']=date('Y-m-d', mt_rand(strtotime('1922-01-01'), strtotime('1922-12-31')));
@@ -143,7 +143,7 @@ $query = "UPDATE joueur
 	SET question= :question, 
 		nom_hero= :nom_hero,
 		portrait= :portrait,
-		HF= :HF,
+		hf= :hf,
 		date= :date,
 		lieu= :lieu,
 		prof_hero= :prof_hero,
@@ -161,7 +161,7 @@ $query_params = array(
 			'question' => $joueur['question'],
 			'nom_hero' => $joueur['nom_hero'],
 			'portrait' => $joueur['portrait'],
-			'HF' => $joueur['HF'],
+			'hf' => $joueur['hf'],
 			'date' => $joueur['date'],
 			'lieu' => $joueur['lieu'],
 			'prof_hero' => $joueur['prof_hero'],
