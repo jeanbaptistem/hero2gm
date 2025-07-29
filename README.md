@@ -1,22 +1,22 @@
 # Local
 
 ```sh
-APP_NAME=heros-2ndegm
+composer update && composer install
 ```
 
 ## Build
 ```sh
-pack build $APP_NAME --docker-host=inherit
+pack build library/heros-2ndegm -B heroku/builder:24 --docker-host=inherit
 ```
 
 ## Run
 ```sh
-podman run -d --rm -p 8080:8080 --env PORT=8080  library/$APP_NAME:latest
+podman run -d --rm -p 8080:8080 --env PORT=8080 library/heros-2ndegm
 ```
 
 # Heroku
 
 ## Release
 ```sh
-git push heroku masterw
+git push heroku master
 ```

@@ -1,1 +1,16 @@
-{}
+{
+    "require": {
+        "ext-pdo": "*",
+        "robloach/component-installer": "*",
+        "components/jquery": "1.11.*",
+        "components/bootstrap": "3.3.*",
+        "components/font-awesome": "4.2.*"
+    },
+    "config": {
+        "allow-plugins": {
+            "robloach/component-installer": true
+        },
+        "component-dir": "php/assets",
+        "component-baseurl": "/assets"
+    }
+}
