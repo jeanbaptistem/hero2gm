@@ -33,7 +33,7 @@ if (empty($_SESSION['errChamp'].$_SESSION['errControle'].$_SESSION['errId'])){
 		VALUES (:nom,:prenom,:id,:mdp,NOW())"; 
          
     // Sécurités
-	$passhache=sha1($pass_new);
+	$passhache=password_hash(sha1($pass_new), PASSWORD_DEFAULT);
     $query_params = array(
 		':nom' => $nom,
 		':prenom'=> $prenom,
