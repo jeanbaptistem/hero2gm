@@ -240,7 +240,7 @@ CREATE TABLE public.joueur (
     lieu character varying(255),
     prof_hero character varying(255),
     prof_parents character varying(255),
-    preoccupation character varying(255),
+    preoccupation text,
     decision39 text,
     decision40 text,
     decision41 text,
