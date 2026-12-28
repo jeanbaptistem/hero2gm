@@ -20,7 +20,7 @@ catch(PDOException $ex){ die("Failed to run query choix_form: " . $ex->getMessag
 <section class="row">
 <?php	while($choix = $req->fetch()) {
 	if (!$choix['choixhf'] or $choix['choixhf']==$HF) {?>
-	<div class="col-md-12">
+	<div class="col-lg-12">
 		<article class="choix jumbotron text-justify ">
 			
 			<?php echo '<p>'.$choix['redir'].'</p>'.$choix['choixtexte'];
@@ -30,7 +30,7 @@ catch(PDOException $ex){ die("Failed to run query choix_form: " . $ex->getMessag
 			<?php if (isset($image)) {
 				foreach ($image as $img)
 				{
-				echo ($img['choix']==$choix['redir'])? '<div class="img-choix"><figure><img class="img-rounded img-responsive " src="'.$img['fichier'].'"><figcaption>'.$img['legende'].'</figcaption></figure></div>':'';
+				echo ($img['choix']==$choix['redir'])? '<div class="img-choix"><figure><img class="rounded img-fluid d-block " src="'.$img['fichier'].'"><figcaption>'.$img['legende'].'</figcaption></figure></div>':'';
 			}}
 				?>
 			<!-- fin insertion image -->
@@ -38,7 +38,7 @@ catch(PDOException $ex){ die("Failed to run query choix_form: " . $ex->getMessag
 			if ($choix['cdb']>0) { ?>
 				<div class="cdb jumbotron">
 					<h3><i class="fa fa-book fa-lg"></i> Carnet de bord</h3>
-					<?php $query2 = "SELECT b.texte texte, c.texte texteAvant 
+					<?php $query2 = "SELECT b.texte texte, c.texte texte_avant 
 						FROM cdb b INNER JOIN commun c ON b.avant=c.numero WHERE b.numero= ?";
 					$query2_params=array($choix['cdb']);
 					try { 
@@ -47,12 +47,12 @@ catch(PDOException $ex){ die("Failed to run query choix_form: " . $ex->getMessag
 					} 
 					catch(PDOException $ex){ die("Failed to run query: " . $ex->getMessage()); }
 					while ($res = $req2->fetch()) {
-						echo $res['texteAvant'].$res['texte'];
+						echo $res['texte_avant'].$res['texte'];
 					}
 					$req2->closeCursor(); ?>
 				</div>
 			<?php } ?>
-			<a class="btn btn-primary btn-md btn-block" 
+			<a class="btn btn-primary d-block btn-block" 
 				href="choix.php?id=<?php echo $choix['id']?>" role="button">
 				<p><i class="fa fa-check fa-lg"></i></p>
 			</a>

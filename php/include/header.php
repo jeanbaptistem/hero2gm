@@ -2,7 +2,7 @@
     <div class="entete-body">
         <div class="container">
             <div class="row">
-				<div class="col-md-10 col-md-offset-1">	
+				<div class="col-lg-10 offset-lg-1">	
 					<h1><small>La France, les français et la Seconde Guerre Mondiale</small></h1>
 					<?php //message d'alerte en cas de réinitialisation du jeu
 						if (isset($_SESSION['reinit']) and $_SESSION['reinit']) {
@@ -14,7 +14,7 @@
 			</div>
 			<?php if ($_SESSION['page']=='Histoire') { ?>
 				<div class='row'>
-					<div class='col-md-12'>
+					<div class='col-lg-12'>
 						<?php if ($joueur['question']==200) {?>
 						<p>Ton histoire est terminée. Voici ton parcours.</p>
 						<?php 

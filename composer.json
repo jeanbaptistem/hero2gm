@@ -1,13 +1,15 @@
 {
     "require": {
+        "php": "~8.5.0",
+        "ext-intl": "*",
         "ext-pdo": "*",
-        "components/jquery": "^3.7",
-        "components/bootstrap": "~3.4.1",
-        "components/font-awesome": "~4.7.0"
+        "components/jquery": "^4.0",
+        "twbs/bootstrap": "^5.3",
+        "fortawesome/font-awesome": "^7.3"
     },
     "scripts": {
         "post-install-cmd": "@copy-assets",
         "post-update-cmd": "@copy-assets",
-        "copy-assets": "rm -rf php/assets && mkdir -p php/assets && cp -R vendor/components/jquery vendor/components/bootstrap vendor/components/font-awesome php/assets/"
+        "copy-assets": "rm -rf php/assets && mkdir -p php/assets/font-awesome && cp -R vendor/components/jquery php/assets/jquery && cp -R vendor/twbs/bootstrap/dist php/assets/bootstrap && cp -R vendor/fortawesome/font-awesome/css vendor/fortawesome/font-awesome/webfonts php/assets/font-awesome/"
     }
 }

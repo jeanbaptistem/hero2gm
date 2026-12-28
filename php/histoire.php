@@ -14,15 +14,16 @@
 	<meta name="author" content="Seb Le Bras">
 	<!-- CSS -->
 	<link href="assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="css/bootstrap3.css" rel="stylesheet">
 	<link href="css/page_accueil.css" rel="stylesheet">
 	<!-- Fonts particulières -->
-    <link href="assets/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="assets/font-awesome/css/all.min.css" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
 	
 </head>
 
-<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
+<body id="page-top">
 <?php $_SESSION['page']='Histoire';?>
 <?php // Récupération des données liées au joueur 
 $query = "SELECT * FROM joueur WHERE identifiant=?"; 
@@ -51,10 +52,10 @@ else { ?>
 <!-- Corps de la page -->
 <div class="container">
 	<div class="row">
-		<div class="col-md-3">
+		<div class="col-lg-3">
 			<?php echo ($joueur['portrait'])? '<img class="img-thumbnail" alt="'.$joueur['nom_hero'].'" src="img/portraits/'.$joueur['portrait'].'">':'';?>
 		</div>
-		<div class="col-md-9">
+		<div class="col-lg-9">
 			<div class=" media well">
 				<div class="media-body">
 					<h3 class="media-heading">Fiche d'identité</h3>
@@ -63,9 +64,7 @@ else { ?>
 						<?php echo ($joueur['nom_hero'])?'<tr><td><h4>Nom</h4></td><td><p>'.$joueur['nom_hero'].'</p></td></tr>':''; ?>
 						<?php if ($joueur['date']>0) {
 								echo '<tr><td><h4>Date de naissance</h4></td><td><p>';
-								date_default_timezone_set('Europe/Paris');
-								setlocale(LC_TIME, 'fr', 'fr_FR', 'fr_FR.UTF-8');
-								echo utf8_encode(strftime("%#d %B %Y",strtotime($joueur['date'])));
+								echo IntlDateFormatter::formatObject(new DateTime($joueur['date']), 'd MMMM y', 'fr_FR');
 								echo '</p></td></tr>'; 
 						} ?>
 						<?php echo ($joueur['lieu'])?'<tr><td><h4>Lieu de résidence</h4></td><td><p>'.$joueur['lieu'].'</p></td></tr>':''; ?>
@@ -80,7 +79,7 @@ else { ?>
 	</div>
 	
 	<div class="row">
-		<div class="col-md-12">
+		<div class="col-lg-12">
 		<?php echo ($joueur['decision39'])?'<h2>Décision prise en 1939</h2>'.$joueur['decision39']:''?>
 		<?php echo ($joueur['decision40'])?'<h2>Décision prise en 1940</h2>'.$joueur['decision40']:''?>
 		<?php echo ($joueur['decision41'])?'<h2>Décision prise en 1941</h2>'.$joueur['decision41']:''?>
@@ -93,7 +92,7 @@ else { ?>
 	<!-- affichage d'une alerte si l'histoire n'est pas finie -->
 	<?php if ($joueur['question']<200) { ?>
 	<div class="row">
-		<article class="col-md-10 col-md-offset-1 jumbotron choix ">
+		<article class="col-lg-10 offset-lg-1 jumbotron choix ">
 			<h3>Mais ton histoire n'est pas finie...</h3>
 		</article>
 	</div>
@@ -107,22 +106,22 @@ else { ?>
 				<legend>Que veux-tu faire ?</legend>
 				<!-- le joueur veut poursuivre la partie-->
 				<?php if ($joueur['question']<200) { ?>
-					<div class="col-md-4">	
+					<div class="col-lg-4">	
 						<p>Poursuivre mon histoire</p>
 						<a type="button" class="btn btn-primary btn-lg" href="jeu.php"><i class="fa fa-play"></i></a>
 					</div>
-					<div class="col-md-4">
+					<div class="col-lg-4">
 						<p>Recommencer une nouvelle partie</p>
 						<a type="button" class="btn btn-primary btn-lg" href="reinit.php"><i class="fa fa-refresh"></i></a>
 					</div>
 					<?php } 
 					else {?>
-					<div class="col-md-6">
+					<div class="col-lg-6">
 						<p>Commencer une nouvelle partie</p>
 						<a type="button" class="btn btn-primary btn-lg" href="reinit.php"><i class="fa fa-refresh"></i></a>
 					</div>
 					<?php } ?>
-				<div class="col-md-4">
+				<div class="<?php echo ($joueur['question']<200)?'col-lg-4':'col-lg-6'; ?>">
 					<p>Quitter le jeu</p>
 					<a type="button" class="btn btn-primary btn-lg" href="deconnexion.php">
 					<i class="fa fa-stop"></i>
@@ -144,7 +143,7 @@ else { ?>
 <script src="assets/jquery/jquery.js"></script>
 
 <!-- Bootstrap Core JavaScript -->
-<script src="assets/bootstrap/js/bootstrap.min.js"></script>
+<script src="assets/bootstrap/js/bootstrap.bundle.min.js"></script>
 
 <!-- Plugin JavaScript -->
 <script src="js/jquery.easing.min.js"></script>

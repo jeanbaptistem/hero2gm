@@ -14,16 +14,17 @@
 	<meta name="author" content="Seb Le Bras">
 	<!-- CSS -->
 	<link href="assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="css/bootstrap3.css" rel="stylesheet">
 	<link href="css/page_accueil.css" rel="stylesheet">
 	<!-- Fonts particulières -->
-	<link href="assets/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+	<link href="assets/font-awesome/css/all.min.css" rel="stylesheet" type="text/css">
 	<link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet"
 		  type="text/css">
 	<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
 
 </head>
 
-<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
+<body id="page-top">
 <?php $_SESSION['page'] = 'Jeu';
 ?>
 <?php
@@ -153,13 +154,13 @@ $req->closeCursor();
 	<div class="row">
 		<!-- choix du format d'affichage en fonction de l'avancée du jeu -->
 		<?php if ($question > 18) {
-			echo '<div class="col-md-9">';
+			echo '<div class="col-lg-9">';
 		} else {
-			echo '<div class="col-md-10 col-md-offset-1">';
+			echo '<div class="col-lg-10 offset-lg-1">';
 		} ?>
 		<!--fin du choix d'affichage -->
 		<section class="row">
-			<div class="col-md-12">
+			<div class="col-lg-12">
 
 				<!-- énoncé principal de la page AVANT-->
 				<p><?php echo $question; ?></p>
@@ -174,13 +175,13 @@ $req->closeCursor();
 				<?php if (isset($image)) {
 					if ((count($image) == 1) and !($image[0]['choix'])) {
 						$img = $image[0];
-						echo '<figure class="image"><img class="img-rounded img-responsive " src="' . $img['fichier'] . '"><figcaption>' . $img['legende'] . '</figcaption></figure>';
+						echo '<figure class="image"><img class="rounded img-fluid d-block " src="' . $img['fichier'] . '"><figcaption>' . $img['legende'] . '</figcaption></figure>';
 					}
 				} ?>
 				<!-- fin insertion image -->
 				<!-- insertion du portrait du personnage pour certaines questions -->
 				<?php if (($question > 12) and ($question < 19)) {
-					echo '<img class="img-rounded img-responsive portrait" src="img/portraits/' . $joueur['portrait'] . '">';
+					echo '<img class="rounded img-fluid d-block portrait" src="img/portraits/' . $joueur['portrait'] . '">';
 				} ?>
 				<!-- instructions du carnet de bord -->
 				<?php if (isset($cdb_texte)) {
@@ -197,7 +198,7 @@ $req->closeCursor();
 		<?php if (isset($image)) {
 			if ((count($image) > 1)) {
 				foreach ($image as $img) {
-					echo (!$img['choix']) ? '<figure class="image"><img class="img-rounded img-responsive " src="' . $img['fichier'] . '"><figcaption>' . $img['legende'] . '</figcaption></figure>' : '';
+					echo (!$img['choix']) ? '<figure class="image"><img class="rounded img-fluid d-block " src="' . $img['fichier'] . '"><figcaption>' . $img['legende'] . '</figcaption></figure>' : '';
 				}
 			}
 		} ?>
@@ -205,7 +206,7 @@ $req->closeCursor();
 		<?php if (isset($texte_apres) or isset($commun_apres)) { ?>
 			<!-- énoncé principal de la page APRES et mise à jour de la variable session decision-->
 			<section class="row">
-				<div class="col-sm-10 col-md-offset-1">
+				<div class="col-md-10 offset-lg-1">
 					<article class="enonce text-justify ">
 						<?php
 						echo (isset($commun_apres)) ? $commun_apres : '';
@@ -220,7 +221,7 @@ $req->closeCursor();
 	</div>
 
 	<!-- Partie à droite-->
-	<aside class="col-md-3">
+	<aside class="col-lg-3">
 		<?php include("include/aside.php"); ?>
 	</aside>
 	<!-- fin Partie à droite-->
@@ -236,7 +237,7 @@ $req->closeCursor();
 <script src="assets/jquery/jquery.js"></script>
 
 <!-- Bootstrap Core JavaScript -->
-<script src="assets/bootstrap/js/bootstrap.min.js"></script>
+<script src="assets/bootstrap/js/bootstrap.bundle.min.js"></script>
 
 <!-- Plugin JavaScript -->
 <script src="js/jquery.easing.min.js"></script>

@@ -16,17 +16,18 @@ session_start(); ?>
 
 	<!-- Fichiers CSS -->
     <link href="assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/bootstrap3.css" rel="stylesheet">
     <link href="css/page_accueil.css" rel="stylesheet">
 
     <!-- Fonts particulières -->
-    <link href="assets/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="assets/font-awesome/css/all.min.css" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
 	
 	
 </head>
 
-<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
+<body id="page-top">
 <?php $_SESSION['page']='Accueil'; ?>
 
 <!-- Navigation -->
@@ -37,7 +38,7 @@ session_start(); ?>
     <div class="intro-body">
         <div class="container">
             <div class="row">
-                <div class="col-md-8 col-md-offset-2">
+                <div class="col-lg-8 offset-lg-2">
                     <h1>La France, les français et la Seconde Guerre Mondiale</h1>
                     <p>1939 - 1945</p>
                     <a href="#about" class="btn btn-circle page-scroll">
@@ -52,7 +53,7 @@ session_start(); ?>
     <!-- Section d'explications -->
 <section id="about" class="container content-section text-center">
     <div class="row">
-        <div class="col-md-8 col-md-offset-2">
+        <div class="col-lg-8 offset-lg-2">
             <h2>Vous allez vivre la 2<sup>nde</sup> guerre mondiale à travers les destins d'adolescents français et immigrés, tous âgés de 16 ans en 1939.</h2>
             <p>Pour jouer à ce jeu dans le cadre de votre cours d'Histoire/Géographie, vous devrez vous munir du <a href="docs/CarnetdeBord.pdf" target="_blank">carnet de bord</a> disponible sur ce site (ou distribué par votre professeur). Ce <a href="docs/CarnetdeBord.pdf" target="_blank">carnet de bord</a> est à remplir au fur et à mesure du déroulement du jeu et vous permettra de présenter à l'oral à la classe votre personnage et son histoire pendant la seconde guerre mondiale.</p>
 			<h3>Mais avant de commencer, vous devez vous <a href="#connect" class="page-scroll">connecter.</a></h3>
@@ -70,13 +71,13 @@ session_start(); ?>
 				// Le joueur n'est pas encore connecté au jeu 
 				{ ?>
 					<!-- Déjà inscrit -->
-					<div class="col-md-6">
+					<div class="col-lg-6">
 						<legend> J'ai déjà joué sur ce site</legend>
 						<p>Je me connecte avec mon identifiant et mon mot de passe</p>
 						<?php include('include/connexion_form.php'); ?>
 					</div>
 					<!-- Première inscription -->
-					<div class="col-md-6">
+					<div class="col-lg-6">
 						<legend>C'est la première fois que je joue sur ce site</legend>
 						<p>Je m'inscris en créant mon identifiant et mon mot de passe</p>
 						<?php include('include/inscription_form.php');?>
@@ -85,18 +86,18 @@ session_start(); ?>
 				else // le joueur est connecté et revient sur la page d'accueil
 				{?>
 					<legend>Que veux-tu faire ?</legend>
-						<div class="col-md-4">
+						<div class="col-lg-4">
 							<p>Poursuivre mon histoire</p>
 							<a type="button" class="btn btn-primary btn-lg" href="histoire.php">
 							<i class="fa fa-play"></i></a>
 						</div>
-						<div class="col-md-4">
+						<div class="col-lg-4">
 							<p>Recommencer une nouvelle partie</p>
 							<a type="button" class="btn btn-primary btn-lg" href="reinit.php"> 
 							<i class="fa fa-refresh"></i>
 							</a>
 						</div>
-						<div class="col-md-4">
+						<div class="col-lg-4">
 							<p>Quitter le jeu</p>
 							<a type="button" class="btn btn-primary btn-lg" href="deconnexion.php">
 							<i class="fa fa-stop"></i>
@@ -111,7 +112,7 @@ session_start(); ?>
     <!-- Contact Section -->
 <section id="apropos" class="container content-section text-center">
     <div class="row">
-        <div class="col-md-10 col-md-offset-1">
+        <div class="col-lg-10 offset-lg-1">
             <h2>À propos de ce site</h2>
             <p>Ce site a été conçu par deux professeurs du lycée Raymond Queneau (Yvetot - 76).</p>
 			<div class="auteur">
@@ -121,7 +122,7 @@ session_start(); ?>
 		</div>  
     </div>
     <div class="row">
-		<div class="col-md-8 col-md-offset-2">
+		<div class="col-lg-8 offset-lg-2">
 			<p>Afin d'obtenir des <strong>informations supplémentaires</strong>, vous pouvez les contacter aux adresses courriels suivantes :</p>
 			<ul class="list-inline courriel">
                 <li><i class="fa fa-envelope fa-lg"></i> sebastien.le-bras@ac-rouen.fr</li>
@@ -140,7 +141,7 @@ session_start(); ?>
 <script src="assets/jquery/jquery.js"></script>
 
 <!-- Bootstrap Core JavaScript -->
-<script src="assets/bootstrap/js/bootstrap.min.js"></script>
+<script src="assets/bootstrap/js/bootstrap.bundle.min.js"></script>
 
 <!-- Plugin JavaScript -->
 <script src="js/jquery.easing.min.js"></script>

@@ -1,9 +1,9 @@
 
 
-<nav class="navbar navbar-custom navbar-fixed-top" role="navigation">
+<nav class="navbar navbar-expand-xl navbar-custom fixed-top">
     <div class="container">
         <div class="navbar-header">
-            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-main-collapse">
+            <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#navbar-main-collapse">
                 <i class="fa fa-bars"></i>
             </button>
             <a class="navbar-brand page-scroll" href="#page-top">
@@ -12,10 +12,10 @@
         </div>
 
 		<!-- Collect the nav links, forms, and other content for toggling -->
-		<div class="navbar-collapse collapse navbar-right" id="navbar-main-collapse">
+		<div class="navbar-collapse collapse" id="navbar-main-collapse">
 			<ul class="nav navbar-nav navbar-right">
 				<!-- Hidden li permet de remonter en haut de la page -->
-				<li class="hidden"><a href="#page-top"></a></li>
+				<li class="d-none"><a href="#page-top"></a></li>
 				<!-- Lien pour revenir soit au jeu soit à la page d'accueil si on est connecté -->
 				<?php if (isset($_SESSION['connect'])) {
 					if ($_SESSION['page']=='Accueil') {
@@ -32,8 +32,8 @@
 				<li><a <?php if ($_SESSION['page']=='Accueil') {echo 'class="page-scroll"';} ?> href="index.php#apropos">à propos</a></li>
 				<!-- Outils proposés-->
 				<li class="dropdown">
-					<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-wrench fa-lg"></i> outils<b class="caret"></b></a>
-					<ul class="dropdown-menu" >
+					<a href="#" class="dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-wrench fa-lg"></i> outils<b class="caret"></b></a>
+					<ul class="dropdown-menu dropdown-menu-end">
 						<li><a href="docs/CarnetdeBord.pdf" target="_blank"><i class="fa fa-download"></i>
  carnet de bord</a></li>
 						<li class="divider"></li>
@@ -59,7 +59,7 @@
 				</li>
 				<!-- Lien pour se déconnecter avec identifiant du joueur -->
 				<?php if (isset($_SESSION['connect'])) {
-					echo '<li><a href="deconnexion.php" alt="Quitter le jeu ?"><i class="fa fa-power-off fa-lg"></i> '.$_SESSION['identifiant'].'</a></li>';
+					echo '<li class="navbar-user"><a href="deconnexion.php" alt="Quitter le jeu ?"><i class="fa fa-power-off fa-lg"></i> '.$_SESSION['identifiant'].'</a></li>';
 				} ?>
 			</ul>
 		</div>

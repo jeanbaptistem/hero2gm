@@ -12,9 +12,7 @@
 				<dt>Nom</dt>
 				<dd><?php echo $joueur['nom_hero']; ?></dd>
 				<dt>Date de naissance</dt>
-				<dd><?php date_default_timezone_set('Europe/Paris');
-				setlocale(LC_TIME, 'fr', 'fr_FR', 'fr_FR.UTF-8');
-				echo utf8_encode(strftime("%#d %B %Y",strtotime($joueur['date']))); ?>	</dd>
+				<dd><?php echo IntlDateFormatter::formatObject(new DateTime($joueur['date']), 'd MMMM y', 'fr_FR'); ?>	</dd>
 				<dt>Lieu de résidence</dt>
 				<dd><?php echo $joueur['lieu']; ?></dd>
 				<dt>Situation professionnelle en 1939</dt>
