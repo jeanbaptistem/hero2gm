@@ -1,45 +1,43 @@
-<?php 
+<?php
 include('admin/config.php');
-$id=htmlspecialchars(trim($_POST['id'])); $_SESSION['identifiant']=$id;	
-$pass=htmlspecialchars(trim($_POST['password']));
+include('include/tentatives.php');
+refuser_autre_site();
 
+$id=trim((string) ($_POST['id'] ?? ''));
+// htmlspecialchars fait partie des mots de passe déjà enregistrés
+$pass=htmlspecialchars(trim((string) ($_POST['password'] ?? '')));
+$_SESSION['identifiant_saisi']=$id;
 
-// Vérification des champs 
-$_SESSION['errChamp']=((!$id)or(!$pass))?'Veuillez remplir tous les champs.':'';  
-
-// On vérifie si l'identifiant existe
-$query = "SELECT * FROM joueur WHERE identifiant=?"; 
-$query_params = array($id); 
-try { 
-	$req = $db->prepare($query); 
-    $req->execute($query_params); 
-} 
-catch(PDOException $ex){ die("Failed to run query: " . $ex->getMessage()); } 
-$row = $req->fetch();
-$_SESSION['errId']=(!$row)?'Erreur d\'identifiant.':'';
-$req-> closeCursor();
-// On vérifie si le mot de passe est correct
+$_SESSION['errChamp']=((!$id)or(!$pass))?'Veuillez remplir tous les champs.':'';
+$_SESSION['errId']='';
 $_SESSION['errMdp']='';
-if ($row){
+
+if (est_bloque($id)) {
+	$_SESSION['errMdp']='Trop d\'essais. Merci d\'attendre cinq minutes.';
+	header('Location: index.php#connect');
+	exit;
+}
+
+$req = $db->prepare("SELECT id, mdp, question FROM joueur WHERE identifiant=? ORDER BY id");
+$req->execute(array($id));
+$joueurs = $req->fetchAll();
+
+// Quelques anciens joueurs partagent le même identifiant
+foreach ($joueurs as $joueur) {
 	// L'ancien SHA-1 est conservé à l'intérieur du nouveau hachage
-	if (password_verify(sha1($pass), $row['mdp'])) {
-		// Le mot de passe est correct
-		$_SESSION['connect']=true;
-		//$_SESSION['nom_util']=$row['nom_util'];
-		//$_SESSION['prenom_util']=$row['prenom_util'];
-		if ($row['question'] == 1) {
-			header('Location: jeu.php');
-		}
-		else {
-			header('Location: histoire.php');
-		}
-		die('Redirecting to index.php#connect');
+	if (password_verify(sha1($pass), $joueur['mdp'])) {
+		oublier_echecs($id);
+		ouvrir_session($joueur['id'], $id);
+		header('Location: '.(($joueur['question'] == 1)?'jeu.php':'histoire.php'));
+		exit;
 	}
-	else {
-		$_SESSION['errMdp']='Le mot de passe entré est incorrect.';
-		header('Location: index.php#connect');
-	}
+}
+
+if ($joueurs) {
+	noter_echec($id);
+	$_SESSION['errMdp']='Le mot de passe entré est incorrect.';
 }
 else {
-	header('Location: index.php#connect');
+	$_SESSION['errId']='Erreur d\'identifiant.';
 }
+header('Location: index.php#connect');

@@ -10,11 +10,8 @@ $query = "SELECT x.redir redir,
 			n.texte comtexte
 			FROM choix x LEFT JOIN commun n ON x.apres=n.numero WHERE x.quest= ?";
 $query_params = array($question);
-try { 
-	$req = $db->prepare($query); 
-    $req->execute($query_params); 
-} 
-catch(PDOException $ex){ die("Failed to run query choix_form: " . $ex->getMessage()); } 
+$req = $db->prepare($query);
+$req->execute($query_params);
 //Traitement de l'affichage des choix (deux maxi par ligne pour les ordinateurs)
 ?>
 <section class="row">
@@ -41,11 +38,8 @@ catch(PDOException $ex){ die("Failed to run query choix_form: " . $ex->getMessag
 					<?php $query2 = "SELECT b.texte texte, c.texte texte_avant 
 						FROM cdb b INNER JOIN commun c ON b.avant=c.numero WHERE b.numero= ?";
 					$query2_params=array($choix['cdb']);
-					try { 
-						$req2 = $db->prepare($query2); 
-						$req2->execute($query2_params); 
-					} 
-					catch(PDOException $ex){ die("Failed to run query: " . $ex->getMessage()); }
+					$req2 = $db->prepare($query2);
+					$req2->execute($query2_params);
 					while ($res = $req2->fetch()) {
 						echo $res['texte_avant'].$res['texte'];
 					}

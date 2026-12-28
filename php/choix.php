@@ -1,30 +1,24 @@
 <?php
 include('admin/config.php');
+refuser_autre_site();
+exiger_connexion();
 // mise à jour des données de la table joueur selon les choix formulés dans choix_form.php
 
-$id_choix = $_GET['id'];
-$id = $_SESSION['identifiant'];
+$id_choix = intval($_GET['id'] ?? 0);
+$id = $_SESSION['joueur_id'];
 //On récupère les données de la table joueur
-$query = 'SELECT * FROM joueur WHERE identifiant= ?';
+$query = 'SELECT * FROM joueur WHERE id= ?';
 $query_params = array($id);
-try {
-	$req = $db->prepare($query);
-	$req->execute($query_params);
-} catch (PDOException $ex) {
-	die("Failed to run query joueur_choix: " . $ex->getMessage());
-}
+$req = $db->prepare($query);
+$req->execute($query_params);
 $joueur = $req->fetch();
 $req->closeCursor();
 
 //On récupère les données de la table decisions
 $query = 'SELECT * FROM decisions WHERE id_choix= ?';
 $query_params = array($id_choix);
-try {
-	$req = $db->prepare($query);
-	$req->execute($query_params);
-} catch (PDOException $ex) {
-	die("Failed to run query decisions_choix: " . $ex->getMessage());
-}
+$req = $db->prepare($query);
+$req->execute($query_params);
 while ($decisions = $req->fetch()) {
 	if (!($decisions['hf']) or ($decisions['hf'] == $joueur['hf'])) {
 		$oldQ = $decisions['quest'];
@@ -37,6 +31,10 @@ while ($decisions = $req->fetch()) {
 	}
 };
 $req->closeCursor();
+if (!isset($newQ)) {
+	header('Location: jeu.php');
+	exit;
+}
 //mise à jour de la dernière question suivie par le joueur
 //$joueur['question']
 $joueur['question'] = $newQ;
@@ -169,7 +167,7 @@ $query = "UPDATE joueur
 		decision43= :decision43,
 		decision44= :decision44,
 		decision45= :decision45
-	WHERE identifiant= :identifiant";
+	WHERE id= :id";
 $query_params = array(
 	'question' => $joueur['question'],
 	'nom_hero' => $joueur['nom_hero'],
@@ -187,13 +185,9 @@ $query_params = array(
 	'decision43' => $joueur['decision43'],
 	'decision44' => $joueur['decision44'],
 	'decision45' => $joueur['decision45'],
-	'identifiant' => $id);
-try {
-	$req = $db->prepare($query);
-	$req->execute($query_params);
-} catch (PDOException $ex) {
-	die("Failed to run query joueur_choix: " . $ex->getMessage());
-}
+	'id' => $id);
+$req = $db->prepare($query);
+$req->execute($query_params);
 $req->closeCursor();
 
 if ($newQ == 200) {

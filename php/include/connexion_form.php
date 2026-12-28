@@ -5,7 +5,7 @@
 			<label class="col-md-4 control-label" for="username">Identifiant</label>  
 			<div class="col-md-6">
 				<input id="id" name="id" class="form-control" type="text"
-				<?php echo (isset($_SESSION['identifiant']))? "value=".$_SESSION['identifiant']:"placeholder=Id";?>>
+				<?php echo (isset($_SESSION['identifiant_saisi']))? 'value="'.e($_SESSION['identifiant_saisi']).'"':'placeholder="Id"';?> maxlength="25">
 			</div>
 		</div>
 	<?php /* Mot de passe */ ?>

@@ -1,4 +1,5 @@
 <?php include('admin/config.php');
+exiger_connexion();
 include('include/asset.php'); ?>
 
 <!DOCTYPE html>
@@ -27,13 +28,10 @@ include('include/asset.php'); ?>
 <body id="page-top">
 <?php $_SESSION['page']='Histoire';?>
 <?php // Récupération des données liées au joueur 
-$query = "SELECT * FROM joueur WHERE identifiant=?"; 
-$query_params = array($_SESSION['identifiant']); 
-try { 
-	$req = $db->prepare($query); 
-    $req->execute($query_params); 
-} 
-catch(PDOException $ex){ die("Failed to run query joueur_jeu: " . $ex->getMessage()); } 
+$query = "SELECT * FROM joueur WHERE id=?"; 
+$query_params = array($_SESSION['joueur_id']); 
+$req = $db->prepare($query);
+$req->execute($query_params);
 $joueur = $req->fetch();
 $req-> closeCursor(); ?>
 

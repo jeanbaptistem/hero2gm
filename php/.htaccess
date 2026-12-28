@@ -1,1 +1,13 @@
 AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript
+
+RewriteEngine On
+# Heroku ends HTTPS before Apache and gives the original protocol in this header
+RewriteCond %{HTTP:X-Forwarded-Proto} =http
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# Parts of pages, not pages
+RewriteRule ^(admin|include)/ - [F]
+
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Content-Security-Policy "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"

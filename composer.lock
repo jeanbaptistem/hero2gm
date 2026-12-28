@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6dbb6270ae32e7f1939177e7c42e4ba9",
+    "content-hash": "5c64dc8b7b83d39a146f0568f9c9d9c1",
     "packages": [
         {
             "name": "components/jquery",
@@ -288,6 +288,7 @@
     "platform": {
         "php": "~8.5.0",
         "ext-intl": "*",
+        "ext-mbstring": "*",
         "ext-pdo": "*"
     },
     "platform-dev": {},

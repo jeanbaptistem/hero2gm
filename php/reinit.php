@@ -1,8 +1,10 @@
 <?php
 include('admin/config.php');
+refuser_autre_site();
+exiger_connexion();
 
 // modification de la table joueur en fonction du choix effectué
-$id=$_SESSION['identifiant'];
+$id=$_SESSION['joueur_id'];
 $_SESSION['reinit']=true;			// permettra d'afficher une alerte certifiant que les données du joueur sont réinitialisées
 
 $query = "UPDATE joueur 
@@ -22,7 +24,7 @@ $query = "UPDATE joueur
 		decision43= :decision43,
 		decision44= :decision44,
 		decision45= :decision45
-	WHERE identifiant= :identifiant"; 
+	WHERE id= :id"; 
 $query_params = array(
 			'question' => 1,
 			'nom_hero' => NULL,
@@ -40,12 +42,9 @@ $query_params = array(
 			'decision43' => NULL,
 			'decision44' => NULL,
 			'decision45' => NULL,			
-			'identifiant' => $id); 
-try { 
-	$req = $db->prepare($query); 
-    $req->execute($query_params); 
-} 
-catch(PDOException $ex){ die("Failed to run query joueur_reinit: " . $ex->getMessage()); }
+			'id' => $id); 
+$req = $db->prepare($query);
+$req->execute($query_params);
 $req->closeCursor();
 
 header('Location: jeu.php');

@@ -1,4 +1,5 @@
 <?php include('admin/config.php');
+exiger_connexion();
 include('include/asset.php'); ?>
 
 <!DOCTYPE html>
@@ -30,14 +31,10 @@ include('include/asset.php'); ?>
 ?>
 <?php
 // Récupération des données liées au joueur 
-$query = "SELECT * FROM joueur WHERE identifiant=?";
-$query_params = array($_SESSION['identifiant']);
-try {
-	$req = $db->prepare($query);
-	$req->execute($query_params);
-} catch (PDOException $ex) {
-	die("Failed to run query joueur_jeu: " . $ex->getMessage());
-}
+$query = "SELECT * FROM joueur WHERE id=?";
+$query_params = array($_SESSION['joueur_id']);
+$req = $db->prepare($query);
+$req->execute($query_params);
 $joueur = $req->fetch();
 $req->closeCursor();
 
@@ -50,12 +47,8 @@ $nom_hero = $joueur['nom_hero'];
 //Récupération des données liées à la question en cours selon de sexe du joueur
 $query = "SELECT * FROM enonce WHERE numero= ?";
 $query_params = array($question);
-try {
-	$req = $db->prepare($query);
-	$req->execute($query_params);
-} catch (PDOException $ex) {
-	die("Failed to run query enonce_jeu: " . $ex->getMessage());
-}
+$req = $db->prepare($query);
+$req->execute($query_params);
 while ($enonce = $req->fetch()) {
 	if ((!$enonce['hf']) or ($enonce['hf'] == $HF)) {
 		//le résultat n'est pas sexué ou correspond au sexe du joueur
@@ -77,12 +70,8 @@ $req->closeCursor();
 if ($num_avant > 0) {
 	$query = "SELECT * FROM commun WHERE numero= ?";
 	$query_params = array($num_avant);
-	try {
-		$req = $db->prepare($query);
-		$req->execute($query_params);
-	} catch (PDOException $ex) {
-		die("Failed to run query commun_jeu1: " . $ex->getMessage());
-	}
+	$req = $db->prepare($query);
+	$req->execute($query_params);
 	while ($avant = $req->fetch()) {
 		if ((!$avant['hf']) or ($avant['hf'] == $HF)) {
 			$commun_avant = $avant['texte'];            //texte commun qui s'affiche avant les directives du CdB
@@ -93,12 +82,8 @@ if ($num_avant > 0) {
 if ($num_apres > 0) {
 	$query = "SELECT * FROM commun WHERE numero= ?";
 	$query_params = array($num_apres);
-	try {
-		$req = $db->prepare($query);
-		$req->execute($query_params);
-	} catch (PDOException $ex) {
-		die("Failed to run query commun_jeu2: " . $ex->getMessage());
-	}
+	$req = $db->prepare($query);
+	$req->execute($query_params);
 	while ($apres = $req->fetch()) {
 		if ((!$apres['hf']) or ($apres['hf'] == $HF)) {
 			$commun_apres = $apres['texte'];            //texte commun qui s'affiche après les directives du CdB
@@ -112,12 +97,8 @@ if ($num_apres > 0) {
 if ($num_cdb > 0) {
 	$query = "SELECT * FROM cdb WHERE numero= ?";
 	$query_params = array($num_cdb);
-	try {
-		$req = $db->prepare($query);
-		$req->execute($query_params);
-	} catch (PDOException $ex) {
-		die("Failed to run query cdb_jeu: " . $ex->getMessage());
-	}
+	$req = $db->prepare($query);
+	$req->execute($query_params);
 	$cdb = $req->fetch();
 	$cdb_texte = $cdb['texte'];        //Texte du Carnet de Bord
 	$cdb_doc = $cdb['doc'];            //Numéro du document de référence pour effectuer le travail demandé
@@ -128,12 +109,8 @@ if ($num_cdb > 0) {
 //Récupération des images
 $query = "SELECT * FROM images WHERE question=?";
 $query_params = array($question);
-try {
-	$req = $db->prepare($query);
-	$req->execute($query_params);
-} catch (PDOException $ex) {
-	die("Failed to run query joueur_jeu: " . $ex->getMessage());
-}
+$req = $db->prepare($query);
+$req->execute($query_params);
 $i = 0;
 while ($row = $req->fetch()) {
 	$image[$i]['fichier'] = "img/illustrations/" . $row['fichier'];

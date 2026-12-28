@@ -1,6 +1,6 @@
 <?php include('include/asset.php');
 ob_start();
-session_start(); ?>
+include('include/session.php'); ?>
 <!DOCTYPE html>
 <html lang="fr">
 

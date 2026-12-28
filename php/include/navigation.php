@@ -59,7 +59,7 @@
 				</li>
 				<?php /* Lien pour se déconnecter avec identifiant du joueur */ ?>
 				<?php if (isset($_SESSION['connect'])) {
-					echo '<li class="navbar-user"><a href="deconnexion.php" alt="Quitter le jeu ?"><i class="fa fa-power-off fa-lg"></i> '.$_SESSION['identifiant'].'</a></li>';
+					echo '<li class="navbar-user"><a href="deconnexion.php" alt="Quitter le jeu ?"><i class="fa fa-power-off fa-lg"></i> '.e($_SESSION['identifiant']).'</a></li>';
 				} ?>
 			</ul>
 		</div>
