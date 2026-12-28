@@ -1,0 +1,20 @@
+Copyright (c) 2015-2026 Sébastien Le Bras and Ghislaine Mesnil.
+All rights reserved.
+
+The source code, the texts of the game and the "Carnet de bord" are published so
+that they can be read. No permission is given to copy, modify, distribute or use
+them, in whole or in part, without the prior written agreement of the authors.
+
+Exceptions
+----------
+
+1. Pictures. This notice does not cover the files in php/img/. They belong to
+   their respective owners. The authors claim no rights over them and cannot
+   give permission to reuse them.
+
+2. Third-party software. These files keep their own licence:
+   - php/js/grayscale.js and the parts of php/css/page_accueil.css that come from
+     the Start Bootstrap "Grayscale" theme: Apache License 2.0
+   - php/js/jquery.easing.min.js: BSD License
+   The libraries installed by Composer (Bootstrap, jQuery, Font Awesome, Minify)
+   are not in this repository and keep their own licences too.
