@@ -1,4 +1,5 @@
-<?php ob_start();
+<?php include('include/asset.php');
+ob_start();
 session_start(); ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -15,12 +16,12 @@ session_start(); ?>
     <title>Le site dont vous êtes le héro</title>
 
 	<!-- Fichiers CSS -->
-    <link href="assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/bootstrap3.css" rel="stylesheet">
-    <link href="css/page_accueil.css" rel="stylesheet">
+    <link href="<?php echo asset('assets/bootstrap/css/bootstrap.min.css'); ?>" rel="stylesheet">
+    <link href="<?php echo asset('css/bootstrap3.css'); ?>" rel="stylesheet">
+    <link href="<?php echo asset('css/page_accueil.css'); ?>" rel="stylesheet">
 
     <!-- Fonts particulières -->
-    <link href="assets/font-awesome/css/all.min.css" rel="stylesheet" type="text/css">
+    <link href="<?php echo asset('assets/font-awesome/css/all.min.css'); ?>" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
 	
@@ -138,16 +139,16 @@ session_start(); ?>
 </footer>
 
 <!-- jQuery -->
-<script src="assets/jquery/jquery.js"></script>
+<script src="<?php echo asset('assets/jquery/jquery.js'); ?>"></script>
 
 <!-- Bootstrap Core JavaScript -->
-<script src="assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="<?php echo asset('assets/bootstrap/js/bootstrap.bundle.min.js'); ?>"></script>
 
 <!-- Plugin JavaScript -->
-<script src="js/jquery.easing.min.js"></script>
+<script src="<?php echo asset('js/jquery.easing.min.js'); ?>"></script>
 
 <!-- Custom Theme JavaScript -->
-<script src="js/grayscale.js"></script>
+<script src="<?php echo asset('js/grayscale.js'); ?>"></script>
 
 </body>
 
