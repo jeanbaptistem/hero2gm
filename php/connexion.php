@@ -21,15 +21,9 @@ $req-> closeCursor();
 // On vérifie si le mot de passe est correct
 $_SESSION['errMdp']='';
 if ($row){
-	$empreinte=sha1($pass);
-	// Anciens comptes : SHA-1 sans sel, remplacé à la première connexion
-	$ancien=hash_equals($row['mdp'], $empreinte);
-	if ($ancien or password_verify($empreinte, $row['mdp'])) {
-		// Le mot de passe est correct	
-		if ($ancien or password_needs_rehash($row['mdp'], PASSWORD_DEFAULT)) {
-			$req = $db->prepare("UPDATE joueur SET mdp=? WHERE id=?");
-			$req->execute(array(password_hash($empreinte, PASSWORD_DEFAULT), $row['id']));
-		}
+	// L'ancien SHA-1 est conservé à l'intérieur du nouveau hachage
+	if (password_verify(sha1($pass), $row['mdp'])) {
+		// Le mot de passe est correct
 		$_SESSION['connect']=true;
 		//$_SESSION['nom_util']=$row['nom_util'];
 		//$_SESSION['prenom_util']=$row['prenom_util'];
