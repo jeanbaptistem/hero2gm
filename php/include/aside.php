@@ -4,9 +4,9 @@
 		<div class="media-body">
 			<div class="entete-aside">
 				<h3 class="media-heading">Fiche d'identité</h3>
-				<!-- Image de l'adolescent -->
+				<?php /* Image de l'adolescent */ ?>
 				<img class="img-thumbnail" alt="<?php echo $joueur['nom_hero']?>" src="img/portraits/<?php echo$joueur['portrait']; ?>">
-				<!-- fin Image de l'adolescent-->
+				<?php /* fin Image de l'adolescent */ ?>
 			</div>
 			<dl>
 				<dt>Nom</dt>

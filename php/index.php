@@ -15,12 +15,12 @@ session_start(); ?>
 
     <title>Le site dont vous êtes le héro</title>
 
-	<!-- Fichiers CSS -->
+	<?php /* Fichiers CSS */ ?>
     <link href="<?php echo asset('assets/bootstrap/css/bootstrap.min.css'); ?>" rel="stylesheet">
     <link href="<?php echo asset('css/bootstrap3.css'); ?>" rel="stylesheet">
     <link href="<?php echo asset('css/page_accueil.css'); ?>" rel="stylesheet">
 
-    <!-- Fonts particulières -->
+    <?php /* Fonts particulières */ ?>
     <link href="<?php echo asset('assets/font-awesome/css/all.min.css'); ?>" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
@@ -31,10 +31,10 @@ session_start(); ?>
 <body id="page-top">
 <?php $_SESSION['page']='Accueil'; ?>
 
-<!-- Navigation -->
+<?php /* Navigation */ ?>
 <?php include('include/navigation.php'); ?>
 
-<!-- Intro Header -->
+<?php /* Intro Header */ ?>
 <header class="intro">
     <div class="intro-body">
         <div class="container">
@@ -51,7 +51,7 @@ session_start(); ?>
     </div>
 </header>
 
-    <!-- Section d'explications -->
+    <?php /* Section d'explications */ ?>
 <section id="about" class="container content-section text-center">
     <div class="row">
         <div class="col-lg-8 offset-lg-2">
@@ -63,7 +63,7 @@ session_start(); ?>
     </div>
 </section>
 	
-    <!-- Section de connection au jeu -->
+    <?php /* Section de connection au jeu */ ?>
 <section id="connect" class="content-section text-center ">
     <div class="connect-section">
         <div class="container ">
@@ -71,13 +71,13 @@ session_start(); ?>
 				<?php if (!isset($_SESSION['connect']))
 				// Le joueur n'est pas encore connecté au jeu 
 				{ ?>
-					<!-- Déjà inscrit -->
+					<?php /* Déjà inscrit */ ?>
 					<div class="col-lg-6">
 						<legend> J'ai déjà joué sur ce site</legend>
 						<p>Je me connecte avec mon identifiant et mon mot de passe</p>
 						<?php include('include/connexion_form.php'); ?>
 					</div>
-					<!-- Première inscription -->
+					<?php /* Première inscription */ ?>
 					<div class="col-lg-6">
 						<legend>C'est la première fois que je joue sur ce site</legend>
 						<p>Je m'inscris en créant mon identifiant et mon mot de passe</p>
@@ -110,7 +110,7 @@ session_start(); ?>
     </div>
 </section>
 
-    <!-- Contact Section -->
+    <?php /* Contact Section */ ?>
 <section id="apropos" class="container content-section text-center">
     <div class="row">
         <div class="col-lg-10 offset-lg-1">
@@ -133,21 +133,21 @@ session_start(); ?>
 	</div>
 </section>
 
-    <!-- Footer -->
+    <?php /* Footer */ ?>
 <footer>
 	<?php include('include/footer.php'); ?>
 </footer>
 
-<!-- jQuery -->
-<script src="<?php echo asset('assets/jquery/jquery.js'); ?>"></script>
+<?php /* jQuery */ ?>
+<script src="<?php echo asset('assets/jquery/jquery.min.js'); ?>"></script>
 
-<!-- Bootstrap Core JavaScript -->
+<?php /* Bootstrap Core JavaScript */ ?>
 <script src="<?php echo asset('assets/bootstrap/js/bootstrap.bundle.min.js'); ?>"></script>
 
-<!-- Plugin JavaScript -->
+<?php /* Plugin JavaScript */ ?>
 <script src="<?php echo asset('js/jquery.easing.min.js'); ?>"></script>
 
-<!-- Custom Theme JavaScript -->
+<?php /* Custom Theme JavaScript */ ?>
 <script src="<?php echo asset('js/grayscale.js'); ?>"></script>
 
 </body>

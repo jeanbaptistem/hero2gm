@@ -11,12 +11,12 @@
             </a>
         </div>
 
-		<!-- Collect the nav links, forms, and other content for toggling -->
+		<?php /* Collect the nav links, forms, and other content for toggling */ ?>
 		<div class="navbar-collapse collapse" id="navbar-main-collapse">
 			<ul class="nav navbar-nav navbar-right">
-				<!-- Hidden li permet de remonter en haut de la page -->
+				<?php /* Hidden li permet de remonter en haut de la page */ ?>
 				<li class="d-none"><a href="#page-top"></a></li>
-				<!-- Lien pour revenir soit au jeu soit à la page d'accueil si on est connecté -->
+				<?php /* Lien pour revenir soit au jeu soit à la page d'accueil si on est connecté */ ?>
 				<?php if (isset($_SESSION['connect'])) {
 					if ($_SESSION['page']=='Accueil') {
 						echo '<li>';
@@ -30,7 +30,7 @@
 				} ?>
 				<li><a <?php if ($_SESSION['page']=='Accueil') {echo 'class="page-scroll"';} ?> href="index.php#about">qu'est-ce ?</a></li>
 				<li><a <?php if ($_SESSION['page']=='Accueil') {echo 'class="page-scroll"';} ?> href="index.php#apropos">à propos</a></li>
-				<!-- Outils proposés-->
+				<?php /* Outils proposés */ ?>
 				<li class="dropdown">
 					<a href="#" class="dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-wrench fa-lg"></i> outils<b class="caret"></b></a>
 					<ul class="dropdown-menu dropdown-menu-end">
@@ -57,13 +57,13 @@
 						} ?>	
 					</ul>
 				</li>
-				<!-- Lien pour se déconnecter avec identifiant du joueur -->
+				<?php /* Lien pour se déconnecter avec identifiant du joueur */ ?>
 				<?php if (isset($_SESSION['connect'])) {
 					echo '<li class="navbar-user"><a href="deconnexion.php" alt="Quitter le jeu ?"><i class="fa fa-power-off fa-lg"></i> '.$_SESSION['identifiant'].'</a></li>';
 				} ?>
 			</ul>
 		</div>
-    <!-- /.navbar-collapse -->
+    <?php /* /.navbar-collapse */ ?>
     </div>
-    <!-- /.container -->
+    <?php /* /.container */ ?>
 </nav>

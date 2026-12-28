@@ -3,6 +3,7 @@
         "php": "~8.5.0",
         "ext-intl": "*",
         "ext-pdo": "*",
+        "matthiasmullie/minify": "^1.3",
         "components/jquery": "^4.0",
         "twbs/bootstrap": "^5.3",
         "fortawesome/font-awesome": "^7.3"
@@ -10,6 +11,7 @@
     "scripts": {
         "post-install-cmd": "@copy-assets",
         "post-update-cmd": "@copy-assets",
-        "copy-assets": "rm -rf php/assets && mkdir -p php/assets/font-awesome && cp -R vendor/components/jquery php/assets/jquery && cp -R vendor/twbs/bootstrap/dist php/assets/bootstrap && cp -R vendor/fortawesome/font-awesome/css vendor/fortawesome/font-awesome/webfonts php/assets/font-awesome/"
+        "copy-assets": "rm -rf php/assets && mkdir -p php/assets/font-awesome php/assets/jquery && cp vendor/components/jquery/jquery.min.js php/assets/jquery/ && cp -R vendor/twbs/bootstrap/dist php/assets/bootstrap && cp -R vendor/fortawesome/font-awesome/css vendor/fortawesome/font-awesome/webfonts php/assets/font-awesome/",
+        "compile": "php bin/minify.php"
     }
 }

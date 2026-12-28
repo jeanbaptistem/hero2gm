@@ -13,11 +13,11 @@ include('include/asset.php'); ?>
 	<meta name="description" content="Vivre la Seconde Guerre Mondiale à travers le destin d'adolescents">
 	<meta name="author" content="Gh Mesnil">
 	<meta name="author" content="Seb Le Bras">
-	<!-- CSS -->
+	<?php /* CSS */ ?>
 	<link href="<?php echo asset('assets/bootstrap/css/bootstrap.min.css'); ?>" rel="stylesheet">
 	<link href="<?php echo asset('css/bootstrap3.css'); ?>" rel="stylesheet">
 	<link href="<?php echo asset('css/page_accueil.css'); ?>" rel="stylesheet">
-	<!-- Fonts particulières -->
+	<?php /* Fonts particulières */ ?>
 	<link href="<?php echo asset('assets/font-awesome/css/all.min.css'); ?>" rel="stylesheet" type="text/css">
 	<link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet"
 		  type="text/css">
@@ -144,26 +144,26 @@ while ($row = $req->fetch()) {
 $req->closeCursor();
 ?>
 
-<!-- Barre de navigation -->
+<?php /* Barre de navigation */ ?>
 <?php include("include/navigation.php"); ?>
 
-<!-- En-tête de page-->
+<?php /* En-tête de page */ ?>
 <?php include("include/header.php"); ?>
 
-<!-- Corps de la page -->
+<?php /* Corps de la page */ ?>
 <div class="container ">
 	<div class="row">
-		<!-- choix du format d'affichage en fonction de l'avancée du jeu -->
+		<?php /* choix du format d'affichage en fonction de l'avancée du jeu */ ?>
 		<?php if ($question > 18) {
 			echo '<div class="col-lg-9">';
 		} else {
 			echo '<div class="col-lg-10 offset-lg-1">';
 		} ?>
-		<!--fin du choix d'affichage -->
+		<?php /* fin du choix d'affichage */ ?>
 		<section class="row">
 			<div class="col-lg-12">
 
-				<!-- énoncé principal de la page AVANT-->
+				<?php /* énoncé principal de la page AVANT */ ?>
 				<p><?php echo $question; ?></p>
 				<?php if (isset($texte_avant) or isset($commun_avant)) { ?>
 					<article class="enonce text-justify">
@@ -171,20 +171,20 @@ $req->closeCursor();
 						echo isset($texte_avant) ? $texte_avant : ''; ?>
 					</article>
 				<?php } ?>
-				<!-- insertion d'une image s'il n'y en a qu'une
-                s'il y en a deux, elles seront insérées plus bas dans la page-->
+				<?php /* insertion d'une image s'il n'y en a qu'une
+                s'il y en a deux, elles seront insérées plus bas dans la page */ ?>
 				<?php if (isset($image)) {
 					if ((count($image) == 1) and !($image[0]['choix'])) {
 						$img = $image[0];
 						echo '<figure class="image"><img class="rounded img-fluid d-block " src="' . $img['fichier'] . '"><figcaption>' . $img['legende'] . '</figcaption></figure>';
 					}
 				} ?>
-				<!-- fin insertion image -->
-				<!-- insertion du portrait du personnage pour certaines questions -->
+				<?php /* fin insertion image */ ?>
+				<?php /* insertion du portrait du personnage pour certaines questions */ ?>
 				<?php if (($question > 12) and ($question < 19)) {
 					echo '<img class="rounded img-fluid d-block portrait" src="img/portraits/' . $joueur['portrait'] . '">';
 				} ?>
-				<!-- instructions du carnet de bord -->
+				<?php /* instructions du carnet de bord */ ?>
 				<?php if (isset($cdb_texte)) {
 					echo '<article class="cdb text-justify jumbotron">';
 					echo '<h3><i class="fa fa-book fa-lg"></i> Carnet de bord</h3>';
@@ -195,7 +195,7 @@ $req->closeCursor();
 
 			</div>
 		</section>
-		<!-- insertion d'une image s'il n'y en a plusieurs -->
+		<?php /* insertion d'une image s'il n'y en a plusieurs */ ?>
 		<?php if (isset($image)) {
 			if ((count($image) > 1)) {
 				foreach ($image as $img) {
@@ -205,7 +205,7 @@ $req->closeCursor();
 		} ?>
 
 		<?php if (isset($texte_apres) or isset($commun_apres)) { ?>
-			<!-- énoncé principal de la page APRES et mise à jour de la variable session decision-->
+			<?php /* énoncé principal de la page APRES et mise à jour de la variable session decision */ ?>
 			<section class="row">
 				<div class="col-md-10 offset-lg-1">
 					<article class="enonce text-justify ">
@@ -217,33 +217,33 @@ $req->closeCursor();
 				</div>
 			</section>
 		<?php } ?>
-		<!-- Choix de vie -->
+		<?php /* Choix de vie */ ?>
 		<?php include('include/choix_form.php'); ?>
 	</div>
 
-	<!-- Partie à droite-->
+	<?php /* Partie à droite */ ?>
 	<aside class="col-lg-3">
 		<?php include("include/aside.php"); ?>
 	</aside>
-	<!-- fin Partie à droite-->
+	<?php /* fin Partie à droite */ ?>
 </div>
-<!-- Fin Corps de la page-->
+<?php /* Fin Corps de la page */ ?>
 
-<!-- Pied de page-->
+<?php /* Pied de page */ ?>
 <?php include("include/footer.php"); ?>
 
-<!--fin pied de page-->
+<?php /* fin pied de page */ ?>
 
-<!-- jQuery -->
-<script src="<?php echo asset('assets/jquery/jquery.js'); ?>"></script>
+<?php /* jQuery */ ?>
+<script src="<?php echo asset('assets/jquery/jquery.min.js'); ?>"></script>
 
-<!-- Bootstrap Core JavaScript -->
+<?php /* Bootstrap Core JavaScript */ ?>
 <script src="<?php echo asset('assets/bootstrap/js/bootstrap.bundle.min.js'); ?>"></script>
 
-<!-- Plugin JavaScript -->
+<?php /* Plugin JavaScript */ ?>
 <script src="<?php echo asset('js/jquery.easing.min.js'); ?>"></script>
 
-<!-- Custom Theme JavaScript -->
+<?php /* Custom Theme JavaScript */ ?>
 <script src="<?php echo asset('js/grayscale.js'); ?>"></script>
 
 </body>

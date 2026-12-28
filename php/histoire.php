@@ -13,11 +13,11 @@ include('include/asset.php'); ?>
     <meta name="description" content="Vivre la Seconde Guerre Mondiale à travers le destin d'adolescents">
     <meta name="author" content="Gh Mesnil">
 	<meta name="author" content="Seb Le Bras">
-	<!-- CSS -->
+	<?php /* CSS */ ?>
 	<link href="<?php echo asset('assets/bootstrap/css/bootstrap.min.css'); ?>" rel="stylesheet">
 	<link href="<?php echo asset('css/bootstrap3.css'); ?>" rel="stylesheet">
 	<link href="<?php echo asset('css/page_accueil.css'); ?>" rel="stylesheet">
-	<!-- Fonts particulières -->
+	<?php /* Fonts particulières */ ?>
     <link href="<?php echo asset('assets/font-awesome/css/all.min.css'); ?>" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
@@ -43,14 +43,14 @@ $req-> closeCursor(); ?>
 }
 else { ?>
 
-<!-- Barre de navigation -->
+<?php /* Barre de navigation */ ?>
 <?php include("include/navigation.php"); ?>
 
-<!-- En-tête de page-->
+<?php /* En-tête de page */ ?>
 <?php include("include/header.php") ; ?>
 
 
-<!-- Corps de la page -->
+<?php /* Corps de la page */ ?>
 <div class="container">
 	<div class="row">
 		<div class="col-lg-3">
@@ -90,7 +90,7 @@ else { ?>
 		<?php echo ($joueur['decision45'])?'<h2>Décision prise en 1945</h2>'.$joueur['decision45']:''?>
 		</div>
 	</div>
-	<!-- affichage d'une alerte si l'histoire n'est pas finie -->
+	<?php /* affichage d'une alerte si l'histoire n'est pas finie */ ?>
 	<?php if ($joueur['question']<200) { ?>
 	<div class="row">
 		<article class="col-lg-10 offset-lg-1 jumbotron choix ">
@@ -99,13 +99,13 @@ else { ?>
 	</div>
 	<?php }?>
 </div>
-<!-- Boutons de redirection -->
+<?php /* Boutons de redirection */ ?>
 <section id="connect" class="content-section text-center ">
     <div class="connect-section">
         <div class="container ">
 			<div class="row">
 				<legend>Que veux-tu faire ?</legend>
-				<!-- le joueur veut poursuivre la partie-->
+				<?php /* le joueur veut poursuivre la partie */ ?>
 				<?php if ($joueur['question']<200) { ?>
 					<div class="col-lg-4">	
 						<p>Poursuivre mon histoire</p>
@@ -132,24 +132,24 @@ else { ?>
         </div>
     </div>
 </section>
-<!-- Fin Corps de la page-->
+<?php /* Fin Corps de la page */ ?>
 
-<!-- Pied de page-->
+<?php /* Pied de page */ ?>
 <?php include("include/footer.php"); ?>
 
-<!--fin pied de page-->
+<?php /* fin pied de page */ ?>
 
 
-<!-- jQuery -->
-<script src="<?php echo asset('assets/jquery/jquery.js'); ?>"></script>
+<?php /* jQuery */ ?>
+<script src="<?php echo asset('assets/jquery/jquery.min.js'); ?>"></script>
 
-<!-- Bootstrap Core JavaScript -->
+<?php /* Bootstrap Core JavaScript */ ?>
 <script src="<?php echo asset('assets/bootstrap/js/bootstrap.bundle.min.js'); ?>"></script>
 
-<!-- Plugin JavaScript -->
+<?php /* Plugin JavaScript */ ?>
 <script src="<?php echo asset('js/jquery.easing.min.js'); ?>"></script>
 
-<!-- Custom Theme JavaScript -->
+<?php /* Custom Theme JavaScript */ ?>
 <script src="<?php echo asset('js/grayscale.js'); ?>"></script>
 
 <?php } // fermeture du else ligne 43

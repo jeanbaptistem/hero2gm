@@ -26,14 +26,14 @@ catch(PDOException $ex){ die("Failed to run query choix_form: " . $ex->getMessag
 			<?php echo '<p>'.$choix['redir'].'</p>'.$choix['choixtexte'];
 			echo (!$choix['comhf'] or $choix['comhf']==$HF)? $choix['comtexte']:'';?>
 			
-			<!-- insertion d'images s'il y en a -->
+			<?php /* insertion d'images s'il y en a */ ?>
 			<?php if (isset($image)) {
 				foreach ($image as $img)
 				{
 				echo ($img['choix']==$choix['redir'])? '<div class="img-choix"><figure><img class="rounded img-fluid d-block " src="'.$img['fichier'].'"><figcaption>'.$img['legende'].'</figcaption></figure></div>':'';
 			}}
 				?>
-			<!-- fin insertion image -->
+			<?php /* fin insertion image */ ?>
 			<?php //gestion du carnet de bord pour quelques redirections
 			if ($choix['cdb']>0) { ?>
 				<div class="cdb jumbotron">
