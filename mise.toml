@@ -1,0 +1,27 @@
+[tools]
+"conda:php" = "8.5.14" # prebuilt; the default php plugin compiles and needs sudo apt packages
+"github:composer/composer" = { version = "2", rename_exe = "composer" }
+
+[env]
+DATABASE_URL = "postgres://hero2gm:hero2gm@127.0.0.1:5433/hero2gm"
+
+[tasks.db]
+description = "Create or restart the local Postgres container, seeded from sql/ on first start"
+run = '''
+podman start hero2gm-db 2>/dev/null || podman run -d --name hero2gm-db \
+  -e POSTGRES_USER=hero2gm -e POSTGRES_PASSWORD=hero2gm -e POSTGRES_DB=hero2gm \
+  -p 127.0.0.1:5433:5432 \
+  -v ./sql/schemas.sql:/docker-entrypoint-initdb.d/1-schemas.sql:ro,z \
+  -v ./sql/data.sql:/docker-entrypoint-initdb.d/2-data.sql:ro,z \
+  docker.io/library/postgres:17
+until podman exec hero2gm-db pg_isready -q -h 127.0.0.1 -U hero2gm; do sleep 1; done
+'''
+
+[tasks."db:reset"]
+description = "Delete the local database and seed it again"
+run = ["podman rm -f -v hero2gm-db", "mise run db"]
+
+[tasks.dev]
+description = "Serve the app on http://localhost:8090"
+depends = ["db"]
+run = "php -d display_errors=0 -S localhost:8090 -t php"

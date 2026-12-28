@@ -1,8 +1,12 @@
 # Local
 
 ```sh
-composer update && composer install
+mise trust && mise install
+mise exec -- composer install
+mise run dev # http://localhost:8090
 ```
+
+See [CLAUDE.md](CLAUDE.md) for the details.
 
 ## Build
 ```sh
