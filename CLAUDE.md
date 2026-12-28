@@ -34,8 +34,9 @@ Sign up through the home page to get a player. PHP warnings go to the terminal, 
 
 ## Database
 
-- `sql/` comes from a phpMyAdmin export of the original MariaDB database (May 2025), converted to PostgreSQL. The game
-  tables are identical to production. `sql/data.sql` also holds 597 real player accounts: never publish it.
+- `sql/` is an export of the production schema and game tables. It holds no player: never add rows of `joueur` to it.
+  To refresh it, run `pg_dump` with `--no-owner --no-acl`, `--schema-only` for one file, and
+  `--data-only --column-inserts --exclude-table-data=public.joueur` for the other.
 - PostgreSQL lowercases unquoted names, column aliases included, so read them in lowercase in PHP.
 - `joueur.identifiant` is not unique. Login uses the first row found; update a player by `id`.
 - Production is read-only unless JB asks otherwise.
@@ -43,8 +44,7 @@ Sign up through the home page to get a player. PHP warnings go to the terminal, 
 ## Passwords
 
 `joueur.mdp` holds `password_hash(sha1($password))`. The inner SHA-1 dates from the old accounts, whose hashes were
-wrapped in December 2026 without knowing the passwords. Keep it, or those players can no longer log in. The accounts in
-`sql/data.sql` still hold the bare SHA-1, so they cannot log in locally.
+wrapped in December 2026 without knowing the passwords. Keep it, or those players can no longer log in.
 
 ## Deploy
 
