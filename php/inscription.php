@@ -2,15 +2,13 @@
 include('admin/config.php');
 refuser_autre_site();
 
-$nom=trim((string) ($_POST['nom'] ?? '')); $_SESSION['nom_util']=$nom;
-$prenom=trim((string) ($_POST['prenom'] ?? '')); $_SESSION['prenom_util']=$prenom;
 $id=trim((string) ($_POST['id'] ?? '')); $_SESSION['identifiant_saisi']=$id;
 $pass_new=htmlspecialchars(trim((string) ($_POST['password'] ?? '')));
 $controle=(string) ($_POST['controle'] ?? '');
 
 // Vérification des champs
-$_SESSION['errChamp']=((!$nom)or(!$prenom)or(!$id)or(!$pass_new)or(!$controle))?'Veuillez remplir tous les champs.':'';
-if ((mb_strlen($id)>25)or(mb_strlen($nom)>255)or(mb_strlen($prenom)>255)) {
+$_SESSION['errChamp']=((!$id)or(!$pass_new)or(!$controle))?'Veuillez remplir tous les champs.':'';
+if (mb_strlen($id)>25) {
 	$_SESSION['errChamp']='L\'identifiant est limité à 25 caractères.';
 }
 $_SESSION['errControle']=(intval($controle)!==($_SESSION['controle'] ?? null))?'Vérifiez votre calcul.':'';
@@ -25,8 +23,8 @@ if ($_SESSION['errChamp'].$_SESSION['errControle'].$_SESSION['errId']) {
 	exit;
 }
 
-$req = $db->prepare("INSERT INTO joueur (nom_util,prenom_util,identifiant,mdp,date_inscrip)
-	VALUES (?,?,?,?,NOW()) RETURNING id");
-$req->execute(array($nom, $prenom, $id, password_hash(sha1($pass_new), PASSWORD_DEFAULT)));
+$req = $db->prepare("INSERT INTO joueur (identifiant,mdp,date_inscrip)
+	VALUES (?,?,NOW()) RETURNING id");
+$req->execute(array($id, password_hash(sha1($pass_new), PASSWORD_DEFAULT)));
 ouvrir_session($req->fetchColumn(), $id);
 header('Location: jeu.php');

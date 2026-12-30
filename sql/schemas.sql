@@ -227,8 +227,6 @@ CREATE TABLE public.images_sauv (
 
 CREATE TABLE public.joueur (
     id integer NOT NULL,
-    nom_util character varying(255) NOT NULL,
-    prenom_util character varying(255) NOT NULL,
     identifiant character varying(25) NOT NULL,
     mdp character varying(255) NOT NULL,
     date_inscrip timestamp without time zone NOT NULL,

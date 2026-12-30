@@ -1,20 +1,6 @@
 <form method="post" action="inscription.php">
 	<fieldset>
 		<div class="form-group row">
-			<label class="col-md-4 control-label" for="nom">Nom</label> 
-			<div class="col-md-6">
-				<input id="nom" name="nom" class="form-control" type="text"
-				<?php echo (isset($_SESSION['nom_util']))? 'value="'.e($_SESSION['nom_util']).'"':'placeholder="Nom"';?> maxlength="255">
-			</div>
-		</div>
-		<div class="form-group row">
-			<label class="col-md-4 control-label" for="prenom">Prénom</label> 
-			<div class="col-md-6">
-				<input id="prenom" name="prenom" class="form-control" type="text"
-				<?php echo (isset($_SESSION['prenom_util']))? 'value="'.e($_SESSION['prenom_util']).'"':'placeholder="Prénom"';?> maxlength="255">
-			</div>
-		</div>
-		<div class="form-group row">
 			<label class="col-md-4 control-label" for="id">Identifiant</label> 
 			<div class="col-md-6">
 				<input id="id" name="id" class="form-control" type="text"
