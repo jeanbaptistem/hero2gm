@@ -3,8 +3,7 @@
 A "choose your own adventure" game in French about the Second World War, made for history classes. The player follows a
 teenager who is 16 in 1939, and makes their choices until 1945.
 
-Play it at <https://hero2gm.alwaysdata.net/> or <https://heros-2ndegm-768ba16c9543.herokuapp.com/>. Each site has its own
-players.
+Play it at <https://hero2gm.alwaysdata.net/>.
 
 Sébastien Le Bras had the idea and wrote the game booklet, Ghislaine Mesnil programmed the site, and Daniel Bellucci made
 the videos. The site runs on PHP and PostgreSQL.
