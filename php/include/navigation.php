@@ -28,7 +28,7 @@
 						echo '<li><a href="index.php"><i class="fa fa-home fa-lg"> </i> accueil</a></li>';
 					}
 				} ?>
-				<li><a <?php if ($_SESSION['page']=='Accueil') {echo 'class="page-scroll"';} ?> href="index.php#about">qu'est-ce ?</a></li>
+				<li><a <?php if ($_SESSION['page']=='Accueil') {echo 'class="page-scroll"';} ?> href="index.php#about">qu'est-ce&nbsp;?</a></li>
 				<li><a <?php if ($_SESSION['page']=='Accueil') {echo 'class="page-scroll"';} ?> href="index.php#apropos">à propos</a></li>
 				<?php /* Outils proposés */ ?>
 				<li class="dropdown">

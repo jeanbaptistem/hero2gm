@@ -17,7 +17,7 @@
 		</div>
 	<?php /* Bouton de validation */ ?>
 		<div class="form-group text-center">
-			<button type="submit" class="btn btn-primary ">Et hop ! Je me connecte</button>
+			<button type="submit" class="btn btn-primary ">Et hop&nbsp;! Je me connecte</button>
 		</div>
 		
 	<?php /* Alerte si problème */ ?>

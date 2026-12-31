@@ -39,12 +39,12 @@ if (!isset($newQ)) {
 //$joueur['question']
 $joueur['question'] = $newQ;
 
-// choix du sexe du héro
+// choix du sexe du héros
 //$joueur['hf']
 if ($oldQ == 1) {
 	$joueur['hf'] = ($newQ == 2) ? "H" : "F";
 }
-// choix de la profession du héro en 39
+// choix de la profession du héros en 39
 //$joueur['prof_hero']
 elseif ($oldQ <= 3) {
 	$joueur['prof_hero'] = $decision2;
@@ -61,10 +61,10 @@ elseif ($oldQ <= 9) {
 			$joueur['lieu'] = "Dans une cité de banlieue";
 			break;
 		case 6:
-			$joueur['lieu'] = "Dans un beau quatier du centre-ville";
+			$joueur['lieu'] = "Dans un beau quartier du centre-ville";
 			break;
 		case 7:
-			$joueur['lieu'] = "A la campagne";
+			$joueur['lieu'] = "À la campagne";
 			break;
 		case 8:
 			$joueur['lieu'] = "Un beau quartier du centre-ville";
@@ -75,10 +75,10 @@ elseif ($oldQ <= 9) {
 	}
 	$joueur['prof_parents'] = $decision2;
 }
-// choix des préoccupations du héro en 1939
+// choix des préoccupations du héros en 1939
 //$joueur['preoccupation']
-// en fonction de la redirection $newQ, on peut aussi à jour le nom et le portrait du héro
-//$joueur['nom_hero'] et $joueur['protrait']
+// en fonction de la redirection $newQ, on peut aussi à jour le nom et le portrait du héros
+//$joueur['nom_hero'] et $joueur['portrait']
 // détermination aléatoire d'une date de naissance en 1922
 //$joueur['date']
 elseif ($oldQ <= 12) {

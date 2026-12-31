@@ -20,14 +20,14 @@
 			$_SESSION['controle']=$a+$b;
 			?>
 			<label class="col-md-4 control-label" for="controle">
-				Combien fait <?php echo $a.' + '.$b.' ?';?>
+				Combien fait <?php echo $a.' + '.$b.'&nbsp;?';?>
 			</label> 
 			<div class="col-md-6">
 				<input id="controle" name="controle" class="form-control" type="controle">
 			</div>
 		</div>
 		<div class="form-group text-center">
-			<button type="submit" class="btn btn-primary ">Et hop ! Je m'inscris</button>
+			<button type="submit" class="btn btn-primary ">Et hop&nbsp;! Je m'inscris</button>
 		</div>
 
 		<?php if ((isset($_SESSION['errChamp'])) and (isset($_SESSION['errId'])) and (isset($_SESSION['errControle']))){

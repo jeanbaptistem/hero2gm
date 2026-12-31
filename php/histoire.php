@@ -9,9 +9,9 @@ include('include/asset.php'); ?>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Le site dont vous êtes le héro</title>
+    <title>Le site dont vous êtes le héros</title>
 
-    <meta name="description" content="Vivre la Seconde Guerre Mondiale à travers le destin d'adolescents">
+    <meta name="description" content="Vivre la Seconde Guerre mondiale à travers le destin d'adolescents">
     <meta name="author" content="Gh Mesnil">
 	<meta name="author" content="Seb Le Bras">
 	<?php /* CSS */ ?>
@@ -58,7 +58,7 @@ else { ?>
 			<div class=" media well">
 				<div class="media-body">
 					<h3 class="media-heading">Fiche d'identité</h3>
-					<h4>(dernière mise à jour : Août 1939)</h4>
+					<h4>(dernière mise à jour&nbsp;: août 1939)</h4>
 					<table class="table">
 						<?php echo ($joueur['nom_hero'])?'<tr><td><h4>Nom</h4></td><td><p>'.$joueur['nom_hero'].'</p></td></tr>':''; ?>
 						<?php if ($joueur['date']>0) {
@@ -70,7 +70,7 @@ else { ?>
 						<?php echo ($joueur['prof_hero'])?'<tr><td><h4>Situation professionnelle ou scolaire</h4></td><td>'.$joueur['prof_hero'].'</td></tr>':''; ?>
 						<?php echo ($joueur['prof_parents'])?'<tr><td><h4>Professions des parents</h4></td><td>'.$joueur['prof_parents'].'</td></tr>':''; ?>
 						<?php echo ($joueur['preoccupation'])?"<tr><td><h4>
-						Préoccupations personnelles et centre d'intérêt</h4></td><td>".$joueur['preoccupation'].'</td></tr>':''; ?>
+						Préoccupations personnelles et centres d'intérêt</h4></td><td>".$joueur['preoccupation'].'</td></tr>':''; ?>
 					</table>
 				</div>
 			</div>
@@ -92,7 +92,7 @@ else { ?>
 	<?php if ($joueur['question']<200) { ?>
 	<div class="row">
 		<article class="col-lg-10 offset-lg-1 jumbotron choix ">
-			<h3>Mais ton histoire n'est pas finie...</h3>
+			<h3>Mais ton histoire n'est pas finie…</h3>
 		</article>
 	</div>
 	<?php }?>
@@ -102,7 +102,7 @@ else { ?>
     <div class="connect-section">
         <div class="container ">
 			<div class="row">
-				<legend>Que veux-tu faire ?</legend>
+				<legend>Que veux-tu faire&nbsp;?</legend>
 				<?php /* le joueur veut poursuivre la partie */ ?>
 				<?php if ($joueur['question']<200) { ?>
 					<div class="col-lg-4">	

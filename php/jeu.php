@@ -9,9 +9,9 @@ include('include/asset.php'); ?>
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
-	<title>Le site dont vous êtes le héro</title>
+	<title>Le site dont vous êtes le héros</title>
 
-	<meta name="description" content="Vivre la Seconde Guerre Mondiale à travers le destin d'adolescents">
+	<meta name="description" content="Vivre la Seconde Guerre mondiale à travers le destin d'adolescents">
 	<meta name="author" content="Gh Mesnil">
 	<meta name="author" content="Seb Le Bras">
 	<?php /* CSS */ ?>
@@ -44,7 +44,7 @@ $nom_hero = $joueur['nom_hero'];
 
 ?>
 <?php
-//Récupération des données liées à la question en cours selon de sexe du joueur
+//Récupération des données liées à la question en cours selon le sexe du joueur
 $query = "SELECT * FROM enonce WHERE numero= ?";
 $query_params = array($question);
 $req = $db->prepare($query);
@@ -54,9 +54,9 @@ while ($enonce = $req->fetch()) {
 		//le résultat n'est pas sexué ou correspond au sexe du joueur
 		$texte_avant = $enonce['texte_avant'];        //texte qui s'affiche avant les directives du CdB
 		$texte_apres = $enonce['texte_apres'];        //texte qui s'affiche après les directives du CdB
-		$chap = $enonce['chap'];                        //numéro du chapître en cours
+		$chap = $enonce['chap'];                        //numéro du chapitre en cours
 		$num_avant = $enonce['avant'];                //numéro d'un texte commun qui s'affiche avant les directives du CdB
-		$num_apres = $enonce['apres'];                //numéro d'un texte commun qui s'ffiche après les directives du CdB
+		$num_apres = $enonce['apres'];                //numéro d'un texte commun qui s'affiche après les directives du CdB
 		$num_cdb = $enonce['cdb'];                        //numéro des directives du carnet de bord (CdB)
 		if ($question == 88) {                            //question spéciale où on a besoin de personnaliser le texte selon le joueur
 			$texte_apres = $texte_apres . $nom_hero . $enonce['sup_88'] . $nom_hero . $enonce['fin_88'];
@@ -172,7 +172,7 @@ $req->closeCursor();
 
 			</div>
 		</section>
-		<?php /* insertion d'une image s'il n'y en a plusieurs */ ?>
+		<?php /* insertion d'une image s'il y en a plusieurs */ ?>
 		<?php if (isset($image)) {
 			if ((count($image) > 1)) {
 				foreach ($image as $img) {

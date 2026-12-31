@@ -3,7 +3,7 @@
         <div class="container">
             <div class="row">
 				<div class="col-lg-10 offset-lg-1">	
-					<h1><small>La France, les français et la Seconde Guerre Mondiale</small></h1>
+					<h1><small>La France, les Français et la Seconde Guerre mondiale</small></h1>
 					<?php //message d'alerte en cas de réinitialisation du jeu
 						if (isset($_SESSION['reinit']) and $_SESSION['reinit']) {
 							echo '<h2 class="alert alert-danger">Nouvelle partie</h2>';
