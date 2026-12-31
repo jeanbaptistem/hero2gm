@@ -1,9 +1,11 @@
 [tools]
 "conda:php" = "8.5.14" # prebuilt; the default php plugin compiles and needs sudo apt packages
 "github:composer/composer" = { version = "2", rename_exe = "composer" }
+pack = "0.41"
 
 [env]
 DATABASE_URL = "postgres://hero2gm:hero2gm@127.0.0.1:5433/hero2gm"
+ALWAYSDATA_TARGET = "hero2gm@ssh-hero2gm.alwaysdata.net:www/"
 
 [tasks.db]
 description = "Create or restart the local Postgres container, seeded from sql/ on first start"
@@ -20,6 +22,35 @@ until podman exec hero2gm-db pg_isready -q -h 127.0.0.1 -U hero2gm; do sleep 1; 
 [tasks."db:reset"]
 description = "Delete the local database and seed it again"
 run = ["podman rm -f -v hero2gm-db", "mise run db"]
+
+[tasks.build]
+description = "Build the last commit with the Heroku buildpacks, as the image localhost/heros-2ndegm"
+run = '''
+src=$(mktemp -d)
+trap 'rm -rf "$src"' EXIT
+git archive HEAD | tar -x -C "$src"
+DOCKER_HOST="unix://$XDG_RUNTIME_DIR/podman/podman.sock" \
+  pack build localhost/heros-2ndegm --path "$src" --builder heroku/builder:26 --trust-builder --docker-host=inherit
+'''
+
+[tasks."deploy:alwaysdata"]
+description = "Build the last commit, then send its php/ folder to alwaysdata"
+# In a copy, because `composer compile` minifies in place. Without --times, only changed files get a new date, so
+# asset() keeps the address of the others and browsers keep them cached.
+run = '''
+set -e
+: "${ALWAYSDATA_TARGET:?}"
+src=$(mktemp -d)
+trap 'rm -rf "$src"' EXIT
+git archive HEAD | tar -x -C "$src"
+composer --working-dir="$src" install --no-dev
+composer --working-dir="$src" compile
+rsync -rlc --delete --chmod=D755,F644 --itemize-changes "$src/php/" "$ALWAYSDATA_TARGET"
+'''
+
+[tasks.deploy]
+description = "Deploy the last commit to Heroku, then to alwaysdata"
+run = ["git push heroku HEAD:master", "mise run deploy:alwaysdata"]
 
 [tasks.dev]
 description = "Serve the app on http://localhost:8090"

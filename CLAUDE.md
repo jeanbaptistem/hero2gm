@@ -61,3 +61,14 @@ wrapped in December 2026 without knowing the passwords. Keep it, or those player
 
 `git push heroku master` deploys to production. Heroku installs the PHP version required in `composer.json`; keep
 `mise.toml` on the same one.
+
+The site also runs on <https://hero2gm.alwaysdata.net/>, the free plan of alwaysdata, with its own database: players are
+not shared with Heroku. The SSH key for deploys is "alwaysdata hero2gm deploy" in 1Password, vault `Hermes`.
+
+- The free plan cannot run containers. `mise run deploy:alwaysdata` runs Composer on a copy of the last commit and sends
+  only `php/`, with rsync, to `ALWAYSDATA_TARGET`. alwaysdata's own Apache and PHP serve it, so `php/` must not need
+  `vendor/`.
+- The site settings there hold `DATABASE_URL`, with its port, and `DYNO=alwaysdata`: the code turns on secure cookies and
+  encrypted database connections when `DYNO` is set.
+- Log in to <https://admin.alwaysdata.com> every 3 months. The first year, 120 days without a login suspend the site, and
+  it is deleted 30 days later.

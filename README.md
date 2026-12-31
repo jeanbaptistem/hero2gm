@@ -3,7 +3,8 @@
 A "choose your own adventure" game in French about the Second World War, made for history classes. The player follows a
 teenager who is 16 in 1939, and makes their choices until 1945.
 
-Play it at <https://heros-2ndegm-768ba16c9543.herokuapp.com/>.
+Play it at <https://hero2gm.alwaysdata.net/> or <https://heros-2ndegm-768ba16c9543.herokuapp.com/>. Each site has its own
+players.
 
 Sébastien Le Bras had the idea and wrote the game booklet, Ghislaine Mesnil programmed the site, and Daniel Bellucci made
 the videos. The site runs on PHP and PostgreSQL.
@@ -20,19 +21,20 @@ See [CLAUDE.md](CLAUDE.md) for the details.
 
 ## Build
 ```sh
-pack build library/heros-2ndegm -B heroku/builder:24 --docker-host=inherit
+mise run build
 ```
 
 ## Run
 ```sh
-podman run -d --rm -p 8080:8080 --env PORT=8080 library/heros-2ndegm
+podman run -d --rm -p 8080:8080 --env PORT=8080 localhost/heros-2ndegm
 ```
 
-# Heroku
+# Release
 
-## Release
 ```sh
-git push heroku master
+mise run deploy            # Heroku, then alwaysdata
+git push heroku master     # Heroku only
+mise run deploy:alwaysdata # alwaysdata only
 ```
 
 # Licence
